@@ -55,12 +55,12 @@ export function buildFurnitureP1(scene, m) {
   // =========================================================================
   const bedCx = 6.20;
   // Alfombra textil neutra bajo la cama
-  addBoundsBox(g, 4.95, 7.45, y0, y0 + 0.016, -5.05, -2.95, m.rugWarm, { uvScale: 1.2, castShadow: false });
+  addBoundsBox(g, 4.95, 7.45, y0 + 0.003, y0 + 0.019, -5.05, -2.95, m.rugWarm, { uvScale: 1.2, castShadow: false });
   // Estructura cama matrimonio moderna en roble claro (1.65 x 2.02 m)
   addBox(g, 1.72, 0.22, 2.04, bedCx, y0 + 0.16, -4.16, m.oakFurniture);
-  // Colchón + edredón lino crema + plaid taupe doblado a los pies
-  addBox(g, 1.62, 0.22, 1.96, bedCx, y0 + 0.36, -4.16, m.linenCream);
-  addBox(g, 1.66, 0.09, 0.65, bedCx, y0 + 0.45, -3.45, m.linenTaupe);
+  // Colchón + edredón lino crema + plaid taupe doblado a los pies (sin solape)
+  addBox(g, 1.62, 0.20, 1.96, bedCx, y0 + 0.372, -4.16, m.linenCream);
+  addBox(g, 1.66, 0.045, 0.65, bedCx, y0 + 0.498, -3.45, m.linenTaupe);
   // Cabecero acolchado ancho con paneles verticales y tira LED superior suave
   addBox(g, 2.76, 0.98, 0.09, bedCx, y0 + 0.62, -5.15, m.sofaFabric);
   addBox(g, 2.66, 0.018, 0.02, bedCx, y0 + 1.12, -5.16, m.ledWarm, { castShadow: false });
@@ -151,13 +151,13 @@ export function buildFurnitureP1(scene, m) {
   rug4.receiveShadow = true;
   g.add(rug4);
 
-  // Cama baja infantil tipo casita Montessori en roble natural (0.98 x 1.92 m contra pared oeste)
+  // Cama baja infantil tipo casita Montessori en roble natural (capas limpias sin solape)
   const kBedX = 0.64, kBedZ = -9.55;
-  addBox(g, 0.98, 0.14, 1.92, kBedX, y0 + 0.10, kBedZ, m.oakFurniture); // Base baja segura 4 años
-  addBox(g, 0.90, 0.16, 1.84, kBedX, y0 + 0.24, kBedZ, m.linenCream);   // Colchón
-  addBox(g, 0.92, 0.10, 1.25, kBedX, y0 + 0.30, kBedZ + 0.24, m.kidsBlush); // Edredón rosa cálido
-  addBox(g, 0.56, 0.12, 0.32, kBedX, y0 + 0.36, kBedZ - 0.68, m.linenCream); // Almohada
-  addBox(g, 0.26, 0.22, 0.12, kBedX - 0.24, y0 + 0.38, kBedZ - 0.42, m.kidsTerracotta);
+  addBox(g, 0.98, 0.14, 1.92, kBedX, y0 + 0.10, kBedZ, m.oakFurniture);
+  addBox(g, 0.90, 0.15, 1.84, kBedX, y0 + 0.246, kBedZ, m.linenCream);
+  addBox(g, 0.93, 0.045, 1.25, kBedX, y0 + 0.346, kBedZ + 0.24, m.kidsBlush);
+  addBox(g, 0.56, 0.12, 0.32, kBedX, y0 + 0.385, kBedZ - 0.68, m.linenCream);
+  addBox(g, 0.26, 0.22, 0.12, kBedX - 0.24, y0 + 0.44, kBedZ - 0.42, m.kidsTerracotta);
   // Estructura ligera de casita en madera de roble (4 postes + cumbrera)
   for (const [px, pz] of [[-0.47, -0.94], [0.47, -0.94], [-0.47, 0.94], [0.47, 0.94]]) {
     addBox(g, 0.042, 1.38, 0.042, kBedX + px, y0 + 0.69, kBedZ + pz, m.oakFurniture);
@@ -229,10 +229,10 @@ export function buildFurnitureP1(scene, m) {
 
   // Cuna moderna de madera de roble clara (0.76 x 1.36 m contra pared este, x = 8.18..8.92, z = -6.25..-7.61)
   const cX = 8.50, cZ = -6.95;
-  // Base + colchón + mantita verde salvia suave
+  // Base + colchón + mantita verde salvia suave (sin caras coplanares)
   addBox(g, 0.74, 0.06, 1.34, cX, y0 + 0.34, cZ, m.oakFurniture);
-  addBox(g, 0.70, 0.12, 1.30, cX, y0 + 0.43, cZ, m.linenCream);
-  addBox(g, 0.71, 0.05, 0.62, cX, y0 + 0.49, cZ + 0.28, m.nurserySage);
+  addBox(g, 0.70, 0.11, 1.30, cX, y0 + 0.428, cZ, m.linenCream);
+  addBox(g, 0.715, 0.036, 0.62, cX, y0 + 0.504, cZ + 0.28, m.nurserySage);
   // 4 patas cónicas + cabeceros + barrotes verticales finos de roble
   for (const [lx, lz] of [[-0.35, -0.65], [0.35, -0.65], [-0.35, 0.65], [0.35, 0.65]]) {
     addBox(g, 0.038, 0.92, 0.038, cX + lx, y0 + 0.46, cZ + lz, m.oakFurniture);

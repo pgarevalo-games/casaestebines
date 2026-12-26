@@ -306,24 +306,32 @@ export function addBuiltInWardrobe(parent, {
   bodyMat,
   handleMat,
 }) {
-  addBoundsBox(parent, x0, x1, y0, y1, z0, z1, bodyMat);
+  // Ligero margen de 6 mm respecto a muros/techo para evitar Z-fighting con el enlucido
+  const eps = 0.006;
+  const bx0 = x0 + (frontFace === '-x' ? 0 : eps);
+  const bx1 = x1 - (frontFace === '+x' ? 0 : eps);
+  const bz0 = z0 + (frontFace === '-z' ? 0 : eps);
+  const bz1 = z1 - (frontFace === '+z' ? 0 : eps);
+  const by0 = y0 + 0.003;
+  const by1 = y1 - eps;
+  addBoundsBox(parent, bx0, bx1, by0, by1, bz0, bz1, bodyMat);
   const grooveMat = handleMat;
-  const spanX = x1 - x0;
-  const spanZ = z1 - z0;
-  const midY = (y0 + y1) * 0.5;
+  const spanX = bx1 - bx0;
+  const spanZ = bz1 - bz0;
+  const midY = (by0 + by1) * 0.5;
 
   for (let i = 1; i < doorCount; i++) {
     const t = i / doorCount;
     if (frontFace === '+z' || frontFace === '-z') {
-      const gx = x0 + spanX * t;
-      const gz = frontFace === '+z' ? z1 + 0.003 : z0 - 0.003;
-      addBox(parent, 0.008, y1 - y0 - 0.04, 0.006, gx, midY, gz, grooveMat, { castShadow: false });
+      const gx = bx0 + spanX * t;
+      const gz = frontFace === '+z' ? bz1 + 0.004 : bz0 - 0.004;
+      addBox(parent, 0.008, by1 - by0 - 0.04, 0.006, gx, midY, gz, grooveMat, { castShadow: false });
       addBox(parent, 0.014, 0.34, 0.014, gx - 0.035, y0 + 1.15, gz + (frontFace === '+z' ? 0.008 : -0.008), grooveMat, { castShadow: false });
       addBox(parent, 0.014, 0.34, 0.014, gx + 0.035, y0 + 1.15, gz + (frontFace === '+z' ? 0.008 : -0.008), grooveMat, { castShadow: false });
     } else {
-      const gz = z0 + spanZ * t;
-      const gx = frontFace === '+x' ? x1 + 0.003 : x0 - 0.003;
-      addBox(parent, 0.006, y1 - y0 - 0.04, 0.008, gx, midY, gz, grooveMat, { castShadow: false });
+      const gz = bz0 + spanZ * t;
+      const gx = frontFace === '+x' ? bx1 + 0.004 : bx0 - 0.004;
+      addBox(parent, 0.006, by1 - by0 - 0.04, 0.008, gx, midY, gz, grooveMat, { castShadow: false });
       addBox(parent, 0.014, 0.34, 0.014, gx + (frontFace === '+x' ? 0.008 : -0.008), y0 + 1.15, gz - 0.035, grooveMat, { castShadow: false });
       addBox(parent, 0.014, 0.34, 0.014, gx + (frontFace === '+x' ? 0.008 : -0.008), y0 + 1.15, gz + 0.035, grooveMat, { castShadow: false });
     }

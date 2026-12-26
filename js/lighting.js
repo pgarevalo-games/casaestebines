@@ -143,8 +143,8 @@ export function setupLighting(scene, renderer) {
   sun.shadow.camera.right = d;
   sun.shadow.camera.top = d;
   sun.shadow.camera.bottom = -d;
-  sun.shadow.bias = -0.0005;
-  sun.shadow.normalBias = 0.025;
+  sun.shadow.bias = -0.0006;
+  sun.shadow.normalBias = 0.04;
   scene.add(sun);
   scene.add(sun.target);
 

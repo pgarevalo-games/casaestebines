@@ -26,8 +26,14 @@ export function setupUI({ onEnter, onSelectFloor, onSelectRoom }) {
   const roomMenu = document.getElementById('room-menu');
   const floorBtns = Array.from(document.querySelectorAll('.floor-btn'));
   const fullscreenBtn = document.getElementById('fullscreen-btn');
-  const hoverTooltip = document.getElementById('hotspot-tooltip');
   const touchHint = document.getElementById('touch-hint');
+  const joystickEl = document.getElementById('mobile-joystick');
+  const joystickKnob = document.getElementById('joystick-knob');
+
+  // Mostrar automáticamente el joystick virtual en cualquier pantalla táctil (móvil/tablet)
+  window.addEventListener('touchstart', () => {
+    document.body.classList.add('is-touch');
+  }, { once: true, passive: true });
 
   // Construir el menú desplegable compacto de estancias agrupado por planta
   const floorOrder = ['EXT', 'P0', 'P1', 'P-1'];
@@ -117,13 +123,15 @@ export function setupUI({ onEnter, onSelectFloor, onSelectRoom }) {
     hudEl.classList.add('visible');
     onEnter();
 
-    // Mostrar una única vez la pista discreta de gestos táctiles y desvanecerla
+    // Mostrar una única vez la pista discreta de controles y desvanecerla al interactuar
     touchHint.classList.add('visible');
     const hideHint = () => {
       touchHint.classList.remove('visible');
       window.removeEventListener('pointerdown', hideHint);
+      window.removeEventListener('keydown', hideHint);
     };
     window.addEventListener('pointerdown', hideHint, { once: true });
+    window.addEventListener('keydown', hideHint, { once: true });
     window.setTimeout(hideHint, 5200);
   });
 
@@ -139,11 +147,11 @@ export function setupUI({ onEnter, onSelectFloor, onSelectRoom }) {
       enterBtn.disabled = false;
       enterBtn.classList.add('ready');
     },
-    updateActiveWaypoint(wp) {
-      roomCurrentLabel.textContent = wp.label;
-      floorBadgeLabel.textContent = FLOOR_LABELS[wp.floor] || wp.floor;
+    updateActiveRoom(room) {
+      roomCurrentLabel.textContent = room.label;
+      floorBadgeLabel.textContent = FLOOR_LABELS[room.floor] || room.floor;
       for (const [id, btn] of roomButtons.entries()) {
-        btn.classList.toggle('active', id === wp.id);
+        btn.classList.toggle('active', room.id ? id === room.id : btn.textContent === room.label);
       }
     },
     updateActiveFloor(floorId) {
@@ -155,15 +163,65 @@ export function setupUI({ onEnter, onSelectFloor, onSelectRoom }) {
     setFade(active) {
       fadeOverlay.classList.toggle('active', active);
     },
-    setHoverTooltip(wp, x, y) {
-      if (!wp) {
-        hoverTooltip.classList.remove('visible');
-        return;
-      }
-      hoverTooltip.textContent = wp.label;
-      hoverTooltip.style.left = `${x}px`;
-      hoverTooltip.style.top = `${y - 18}px`;
-      hoverTooltip.classList.add('visible');
+    bindJoystick(onMove) {
+      if (!joystickEl || !joystickKnob) return;
+      let activeId = null;
+      const maxRadius = 36;
+
+      const reset = () => {
+        activeId = null;
+        joystickEl.classList.remove('active');
+        joystickKnob.style.transform = 'translate(-50%, -50%)';
+        onMove(0, 0);
+      };
+
+      const updateFromPoint = (clientX, clientY) => {
+        const rect = joystickEl.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        let dx = clientX - cx;
+        let dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > maxRadius) {
+          dx = (dx / dist) * maxRadius;
+          dy = (dy / dist) * maxRadius;
+        }
+        joystickKnob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+
+        // Zona muerta pequeña (12%) para suavidad sin derivas accidentales
+        const normX = dx / maxRadius;
+        const normY = -dy / maxRadius; // Arriba = avanzar (+1)
+        const dead = 0.12;
+        const strafe = Math.abs(normX) < dead ? 0 : normX;
+        const forward = Math.abs(normY) < dead ? 0 : normY;
+        onMove(forward, strafe);
+      };
+
+      joystickEl.addEventListener('pointerdown', (e) => {
+        if (activeId !== null) return;
+        e.preventDefault();
+        e.stopPropagation();
+        activeId = e.pointerId;
+        joystickEl.classList.add('active');
+        try { joystickEl.setPointerCapture(e.pointerId); } catch {}
+        updateFromPoint(e.clientX, e.clientY);
+      });
+
+      joystickEl.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== activeId) return;
+        e.preventDefault();
+        e.stopPropagation();
+        updateFromPoint(e.clientX, e.clientY);
+      });
+
+      const end = (e) => {
+        if (e.pointerId !== activeId) return;
+        e.preventDefault();
+        try { joystickEl.releasePointerCapture(e.pointerId); } catch {}
+        reset();
+      };
+      joystickEl.addEventListener('pointerup', end);
+      joystickEl.addEventListener('pointercancel', end);
     },
   };
 }

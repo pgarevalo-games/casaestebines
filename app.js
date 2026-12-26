@@ -114,19 +114,20 @@ async function init() {
   await nextFrame();
 
   navigatorRef = new TourNavigator(camera, scene, renderer.domElement, {
-    onWaypointChange: (wp) => {
-      ui.updateActiveWaypoint(wp);
+    onRoomChange: (room) => {
+      ui.updateActiveRoom(room);
     },
     onFloorChange: (floorId) => {
       ui.updateActiveFloor(floorId);
       lightingRef.setActiveFloorLighting(floorId);
     },
-    onHoverChange: (wp, x, y) => {
-      ui.setHoverTooltip(wp, x, y);
-    },
     onFadeOverlay: (active) => {
       ui.setFade(active);
     },
+  });
+
+  ui.bindJoystick((forward, strafe) => {
+    navigatorRef.setJoystick(forward, strafe);
   });
 
   // Exponer manejador ligero de diagnóstico/verificación en window.__tour
@@ -136,8 +137,14 @@ async function init() {
       navigatorRef.yaw = navigatorRef.targetYaw = yaw;
       navigatorRef.pitch = navigatorRef.targetPitch = pitch;
     },
+    stepForward: (seconds = 0.8) => {
+      const steps = Math.max(1, Math.round(seconds * 60));
+      navigatorRef.keys.add('ArrowUp');
+      for (let i = 0; i < steps; i++) navigatorRef.update(1 / 60);
+      navigatorRef.keys.delete('ArrowUp');
+    },
     getState: () => ({
-      id: navigatorRef.currentId,
+      room: navigatorRef.currentRoomLabel,
       floor: navigatorRef.currentFloor,
       pos: camera.position.toArray(),
     }),
@@ -165,8 +172,7 @@ async function init() {
   function animate() {
     requestAnimationFrame(animate);
     const dt = clock.getDelta();
-    const elapsed = clock.elapsedTime;
-    navigatorRef.update(dt, elapsed);
+    navigatorRef.update(dt);
     renderer.render(scene, camera);
   }
   animate();

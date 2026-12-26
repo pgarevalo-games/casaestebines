@@ -154,59 +154,53 @@ function buildFrontYard(parent, m) {
 
   const yP0 = HOUSE.yP0; // +0.93
 
-  // --- TERRAZA SOBREELEVADA (+0.93 m, 8.85 x 2.37 m = 20.99 m²) ---
-  addBoundsBox(g, HOUSE.xMin, HOUSE.xMax, 0.0, yP0 - 0.03, 0.0, HOUSE.zTerraceFront, m.castConcrete, { uvScale: 0.45 });
-  addBoundsBox(g, HOUSE.xMin, HOUSE.xMax, yP0 - 0.03, yP0, 0.0, HOUSE.zTerraceFront, m.outdoorTile, { uvScale: 0.85 });
+  // --- TERRAZA SOBREELEVADA (+0.93 m, 8.85 x 2.37 m = 20.99 m²) — recortada limpiamente entre muretes ---
+  addBoundsBox(g, 0.225, HOUSE.width - 0.225, 0.0, yP0 - 0.04, 0.005, HOUSE.zTerraceFront, m.castConcrete, { uvScale: 0.45 });
+  addBoundsBox(g, 0.225, HOUSE.width - 0.225, yP0 - 0.04, yP0, 0.005, HOUSE.zTerraceFront, m.outdoorTile, { uvScale: 0.85 });
 
   // Muro de piedra + vidrio ahumado separando terraza sobreelevada del jardín delantero (lado derecho)
-  addBoundsBox(g, 1.85, HOUSE.xMax, 0.0, yP0 + 0.45, HOUSE.zTerraceFront, HOUSE.zTerraceFront + 0.22, m.facadeStone, { uvScale: 0.45 });
-  addBoundsBox(g, 1.85, HOUSE.xMax, yP0 + 0.45, yP0 + 0.92, HOUSE.zTerraceFront + 0.09, HOUSE.zTerraceFront + 0.13, m.glassSmoked);
-  addBoundsBox(g, 1.85, HOUSE.xMax, yP0 + 0.92, yP0 + 0.96, HOUSE.zTerraceFront + 0.07, HOUSE.zTerraceFront + 0.15, m.aluminumBlack);
+  addBoundsBox(g, 1.86, HOUSE.width - 0.225, 0.0, yP0 + 0.45, HOUSE.zTerraceFront + 0.005, HOUSE.zTerraceFront + 0.22, m.facadeStone, { uvScale: 0.45 });
+  addBoundsBox(g, 1.86, HOUSE.width - 0.225, yP0 + 0.455, yP0 + 0.92, HOUSE.zTerraceFront + 0.09, HOUSE.zTerraceFront + 0.13, m.glassSmoked);
+  addBoundsBox(g, 1.86, HOUSE.width - 0.225, yP0 + 0.92, yP0 + 0.96, HOUSE.zTerraceFront + 0.07, HOUSE.zTerraceFront + 0.15, m.aluminumBlack);
 
   // Muros divisorios laterales entre viviendas en terraza sobreelevada (piedra + mampara vidrio ahumado)
-  for (const wx of [0.0, HOUSE.width - 0.22]) {
-    addBoundsBox(g, wx, wx + 0.22, 0.0, yP0 + 0.55, 0.0, HOUSE.zTerraceFront + 0.22, m.facadeStone, { uvScale: 0.45 });
-    addBoundsBox(g, wx + 0.09, wx + 0.13, yP0 + 0.55, yP0 + 1.48, 0.0, HOUSE.zTerraceFront + 0.15, m.glassSmoked);
-    addBoundsBox(g, wx + 0.07, wx + 0.15, yP0 + 1.48, yP0 + 1.52, 0.0, HOUSE.zTerraceFront + 0.15, m.aluminumBlack);
+  for (const wx of [0.015, HOUSE.width - 0.22]) {
+    const wx1 = wx === 0.015 ? 0.22 : HOUSE.width - 0.015;
+    addBoundsBox(g, wx, wx1, 0.0, yP0 + 0.55, 0.005, HOUSE.zTerraceFront + 0.22, m.facadeStone, { uvScale: 0.45 });
+    addBoundsBox(g, wx + 0.08, wx + 0.12, yP0 + 0.555, yP0 + 1.48, 0.65, HOUSE.zTerraceFront + 0.15, m.glassSmoked);
+    addBoundsBox(g, wx + 0.06, wx + 0.14, yP0 + 1.48, yP0 + 1.52, 0.65, HOUSE.zTerraceFront + 0.15, m.aluminumBlack);
   }
 
   // --- ESCALERA EXTERIOR (3 peldaños de +0.326 m a +0.93 m) + RAMPA PEATONAL 4% (+0.185 -> +0.326 m) ---
-  // Situados a la izquierda (x = 0.15..1.85, ancho 1.70 m)
   const extSteps = 3;
-  const stepRise = (yP0 - HOUSE.yRampTop) / extSteps; // ~0.201 m
+  const stepRise = (yP0 - HOUSE.yRampTop) / extSteps;
   const stepRun = 0.28;
   for (let i = 0; i < extSteps; i++) {
     const syTop = yP0 - (i + 1) * stepRise;
-    const sz0 = HOUSE.zTerraceFront + i * stepRun;
-    const sz1 = sz0 + stepRun;
-    addBoundsBox(g, 0.15, 1.85, 0.0, syTop, sz0, sz1, m.outdoorTile, { uvScale: 0.85 });
+    const sz0 = HOUSE.zTerraceFront + 0.004 + i * stepRun;
+    const sz1 = sz0 + stepRun - 0.004;
+    addBoundsBox(g, 0.225, 1.795, 0.0, syTop, sz0, sz1, m.outdoorTile, { uvScale: 0.85 });
   }
-  // Rampa de acceso peatonal (PTE 4%, z = 3.21 .. 5.92, y = 0.326 -> 0.185)
-  const rampLen = 5.92 - 3.21;
+  const rampLen = 5.90 - 3.21;
   const rampSlope = Math.atan2(HOUSE.yRampTop - HOUSE.yGate, rampLen);
-  const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(1.70, 0.30, rampLen), m.outdoorTile);
-  rampMesh.position.set(1.00, (HOUSE.yRampTop + HOUSE.yGate) * 0.5 - 0.15, (3.21 + 5.92) * 0.5);
+  const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(1.57, 0.28, rampLen), m.outdoorTile);
+  rampMesh.position.set(1.01, (HOUSE.yRampTop + HOUSE.yGate) * 0.5 - 0.14, (3.21 + 5.90) * 0.5);
   rampMesh.rotation.x = rampSlope;
   rampMesh.receiveShadow = true;
   g.add(rampMesh);
-  // Escalón umbral cancela calle (+0.00 -> +0.185 m)
-  addBoundsBox(g, 0.15, 1.85, 0.0, HOUSE.yGate, 5.90, 6.22, m.outdoorTile, { uvScale: 0.85 });
+  addBoundsBox(g, 0.225, 1.795, 0.005, HOUSE.yGate, 5.91, 6.22, m.outdoorTile, { uvScale: 0.85 });
 
-  // --- JARDÍN DELANTERO (S.26.70 m², x = 1.85..8.975, z = 2.59..5.90) ---
-  addBoundsBox(g, 1.85, HOUSE.xMax, 0.0, 0.24, HOUSE.zTerraceFront + 0.22, HOUSE.zGardenFront, m.grass, { uvScale: 0.65, castShadow: false });
-  // Murete de borde entre rampa y césped
-  addBoundsBox(g, 1.80, 1.92, 0.0, 0.50, HOUSE.zTerraceFront + 0.22, HOUSE.zGardenFront, m.castConcrete, { uvScale: 0.5 });
+  // --- JARDÍN DELANTERO (S.26.70 m², recortado sin solapar con muretes ni vallas) ---
+  addBoundsBox(g, 1.925, HOUSE.width - 0.215, 0.0, 0.24, HOUSE.zTerraceFront + 0.225, HOUSE.zStreetWall - 0.095, m.grass, { uvScale: 0.65, castShadow: false });
+  addBoundsBox(g, 1.80, 1.92, 0.0, 0.50, HOUSE.zTerraceFront + 0.225, HOUSE.zStreetWall - 0.095, m.castConcrete, { uvScale: 0.5 });
 
-  // --- VALLA DE CALLE (hormigón visto con tirantes + vidrio ahumado + cancela abierta, urbanizacion_1.jpg) ---
-  // Muro hormigón calle desde x = 1.85 hasta 9.10
-  addBoundsBox(g, 1.85, HOUSE.width, 0.0, 0.86, HOUSE.zStreetWall - 0.10, HOUSE.zStreetWall + 0.10, m.castConcrete, { uvScale: 0.5 });
-  // Pilares de hormigón cada ~2.4 m
-  for (const px of [0.12, 1.88, 4.30, 6.70, HOUSE.width - 0.12]) {
+  // --- VALLA DE CALLE (muro más fino que pilares para CERO Z-fighting) ---
+  addBoundsBox(g, 1.98, HOUSE.width - 0.22, 0.0, 0.86, HOUSE.zStreetWall - 0.08, HOUSE.zStreetWall + 0.08, m.castConcrete, { uvScale: 0.5 });
+  for (const px of [0.13, 1.88, 4.30, 6.70, HOUSE.width - 0.13]) {
     addBox(g, 0.24, 1.62, 0.24, px, 0.81, HOUSE.zStreetWall, m.castConcrete, { uvScale: 0.5 });
   }
-  // Paneles de vidrio ahumado sobre el muro de hormigón
-  addBoundsBox(g, 2.00, HOUSE.width - 0.24, 0.86, 1.56, HOUSE.zStreetWall - 0.02, HOUSE.zStreetWall + 0.02, m.glassSmoked);
-  addBoundsBox(g, 2.00, HOUSE.width - 0.24, 1.56, 1.60, HOUSE.zStreetWall - 0.04, HOUSE.zStreetWall + 0.04, m.aluminumBlack);
+  addBoundsBox(g, 2.005, HOUSE.width - 0.255, 0.865, 1.56, HOUSE.zStreetWall - 0.02, HOUSE.zStreetWall + 0.02, m.glassSmoked);
+  addBoundsBox(g, 2.005, HOUSE.width - 0.255, 1.56, 1.60, HOUSE.zStreetWall - 0.04, HOUSE.zStreetWall + 0.04, m.aluminumBlack);
 
   // Cancela peatonal abierta suavemente hacia dentro con marco perimetral fino y panel ahumado
   const gatePivot = new THREE.Group();
@@ -214,15 +208,16 @@ function buildFrontYard(parent, m) {
   gatePivot.rotation.y = 1.25;
   addBox(gatePivot, 1.38, 0.05, 0.045, 0.69, 1.38, 0, m.aluminumBlack);
   addBox(gatePivot, 1.38, 0.05, 0.045, 0.69, 0.04, 0, m.aluminumBlack);
-  addBox(gatePivot, 0.05, 1.38, 0.045, 0.025, 0.70, 0, m.aluminumBlack);
-  addBox(gatePivot, 0.05, 1.38, 0.045, 1.355, 0.70, 0, m.aluminumBlack);
+  addBox(gatePivot, 0.05, 1.29, 0.045, 0.025, 0.71, 0, m.aluminumBlack);
+  addBox(gatePivot, 0.05, 1.29, 0.045, 1.355, 0.71, 0, m.aluminumBlack);
   addBox(gatePivot, 1.28, 1.28, 0.018, 0.69, 0.71, 0, m.glassSmoked);
   g.add(gatePivot);
 
-  // Muros divisorios laterales del jardín delantero (x = 0.0 y x = 9.10)
-  for (const wx of [0.0, HOUSE.width - 0.20]) {
-    addBoundsBox(g, wx, wx + 0.20, 0.0, 0.90, HOUSE.zTerraceFront + 0.22, HOUSE.zStreetWall, m.castConcrete, { uvScale: 0.5 });
-    addBoundsBox(g, wx + 0.08, wx + 0.12, 0.90, 1.56, HOUSE.zTerraceFront + 0.22, HOUSE.zStreetWall, m.glassSmoked);
+  // Muros divisorios laterales del jardín delantero (x = 0.015..0.21 y 8.89..9.085)
+  for (const [x0, x1] of [[0.015, 0.21], [HOUSE.width - 0.21, HOUSE.width - 0.015]]) {
+    addBoundsBox(g, x0, x1, 0.0, 0.90, HOUSE.zTerraceFront + 0.225, HOUSE.zStreetWall - 0.125, m.castConcrete, { uvScale: 0.5 });
+    const mid = (x0 + x1) * 0.5;
+    addBoundsBox(g, mid - 0.02, mid + 0.02, 0.905, 1.56, HOUSE.zTerraceFront + 0.225, HOUSE.zStreetWall - 0.125, m.glassSmoked);
   }
 
   // Vegetación delantera (fiel a urbanizacion_1.jpg y 2.jpg)
@@ -243,42 +238,37 @@ function buildRearPatio(parent, m) {
 
   const y0 = HOUSE.yP0; // +0.93
 
-  // Solera base bajo todo el patio trasero (+0.93 m, cubre el garaje subterráneo)
-  addBoundsBox(g, 0.0, HOUSE.width, 0.0, y0 - 0.04, HOUSE.zPatioRear, HOUSE.zCoreRearExt, m.castConcrete, { uvScale: 0.45 });
+  // Solera base bajo todo el patio trasero (+0.93 m, remata a -0.05 bajo el pavimento/césped y recortada de medianeras)
+  addBoundsBox(g, 0.02, HOUSE.width - 0.02, 0.0, y0 - 0.05, HOUSE.zPatioRear, HOUSE.zWingRearExt - 0.01, m.castConcrete, { uvScale: 0.45 });
+  addBoundsBox(g, HOUSE.xKitchenWallExt, HOUSE.width - 0.02, 0.0, y0 - 0.05, HOUSE.zWingRearExt - 0.01, HOUSE.zCoreRearExt, m.castConcrete, { uvScale: 0.45 });
 
-  // Pavimento porcelánico: Porche Cubierto + Terraza trasera (x = 3.935..8.975, z = -7.11..-12.10)
-  addBoundsBox(g, HOUSE.xKitchenWallExt, HOUSE.xMax, y0 - 0.04, y0, -12.12, HOUSE.zCoreRearExt, m.outdoorTile, { uvScale: 0.85 });
-  // Terraza pavimentada tras la cocina (x = 0.125..3.935, z = -12.25..-14.35)
-  addBoundsBox(g, HOUSE.xMin, HOUSE.xKitchenWallExt, y0 - 0.04, y0, -14.35, HOUSE.zWingRearExt, m.outdoorTile, { uvScale: 0.85 });
+  // Pavimento porcelánico: Porche Cubierto + Terraza trasera (estrictamente disjunto de césped y muretes)
+  addBoundsBox(g, HOUSE.xKitchenWallExt, HOUSE.width - 0.225, y0 - 0.04, y0, -12.12, HOUSE.zCoreRearExt, m.outdoorTile, { uvScale: 0.85 });
+  addBoundsBox(g, 0.225, HOUSE.xKitchenWallExt, y0 - 0.04, y0, -14.80, HOUSE.zWingRearExt, m.outdoorTile, { uvScale: 0.85 });
 
-  // Césped natural del Patio Trasero Sobreelevado (urbanizacion_3.jpg)
-  addBoundsBox(g, 3.935, HOUSE.xMax, y0 - 0.04, y0, HOUSE.zPatioRear + 0.15, -12.12, m.grass, { uvScale: 0.65, castShadow: false });
-  addBoundsBox(g, 1.65, 3.935, y0 - 0.04, y0, HOUSE.zPatioRear + 0.15, -14.35, m.grass, { uvScale: 0.65, castShadow: false });
+  // Césped natural del Patio Trasero Sobreelevado (estrictamente disjunto)
+  addBoundsBox(g, HOUSE.xKitchenWallExt, HOUSE.width - 0.225, y0 - 0.04, y0, HOUSE.zPatioRear + 0.125, -12.12, m.grass, { uvScale: 0.65, castShadow: false });
+  addBoundsBox(g, 1.36, HOUSE.xKitchenWallExt, y0 - 0.04, y0, HOUSE.zPatioRear + 0.125, -14.80, m.grass, { uvScale: 0.65, castShadow: false });
 
-  // Peto perimetral bajo de la "Escalera salida 2" (bajada al garaje comunitario, esquina trasera oeste en planos.pdf)
-  // Altura contenida de barandilla (1.05 m) para no obstruir las vistas al jardín desde la ventana de la cocina
-  addBoundsBox(g, 0.125, 1.35, y0, y0 + 1.02, HOUSE.zPatioRear + 0.15, -14.85, m.castConcrete, { uvScale: 0.5 });
-  addBoundsBox(g, 0.125, 1.35, y0 + 1.02, y0 + 1.06, HOUSE.zPatioRear + 0.15, -14.85, m.aluminumBlack);
-  // Arbusto ornamental verde delante del murete para vista frondosa desde el fregadero de cocina
+  // Peto perimetral bajo de la "Escalera salida 2" (bajada al garaje comunitario)
+  addBoundsBox(g, 0.02, 1.35, y0 - 0.04, y0 + 1.02, HOUSE.zPatioRear + 0.125, -14.85, m.castConcrete, { uvScale: 0.5 });
+  addBoundsBox(g, 0.02, 1.35, y0 + 1.02, y0 + 1.06, HOUSE.zPatioRear + 0.125, -14.85, m.aluminumBlack);
   addDwarfPalm(g, 0.85, y0, -14.05, 1.15, m);
   addOrnamentalShrub(g, 2.05, y0, -16.8, 0.75, m.foliageMid, m);
 
-  // Muros perimetrales de hormigón visto + vidrio ahumado del patio trasero (urbanizacion_3.jpg)
-  // Muro trasero (z = -21.00)
-  addBoundsBox(g, 0.0, HOUSE.width, y0, y0 + 1.05, HOUSE.zPatioRear - 0.12, HOUSE.zPatioRear + 0.12, m.castConcrete, { uvScale: 0.5 });
-  addBoundsBox(g, 0.20, HOUSE.width - 0.20, y0 + 1.05, y0 + 1.72, HOUSE.zPatioRear - 0.02, HOUSE.zPatioRear + 0.02, m.glassSmoked);
-  addBoundsBox(g, 0.20, HOUSE.width - 0.20, y0 + 1.72, y0 + 1.76, HOUSE.zPatioRear - 0.04, HOUSE.zPatioRear + 0.04, m.aluminumBlack);
-  for (const px of [0.12, 3.05, 6.05, HOUSE.width - 0.12]) {
+  // Muros perimetrales de hormigón visto + vidrio ahumado del patio trasero (pilar > grosor muro para cero Z-fighting)
+  addBoundsBox(g, 0.02, HOUSE.width - 0.02, y0, y0 + 1.05, HOUSE.zPatioRear - 0.09, HOUSE.zPatioRear + 0.09, m.castConcrete, { uvScale: 0.5 });
+  addBoundsBox(g, 0.26, HOUSE.width - 0.26, y0 + 1.055, y0 + 1.72, HOUSE.zPatioRear - 0.02, HOUSE.zPatioRear + 0.02, m.glassSmoked);
+  addBoundsBox(g, 0.26, HOUSE.width - 0.26, y0 + 1.72, y0 + 1.76, HOUSE.zPatioRear - 0.04, HOUSE.zPatioRear + 0.04, m.aluminumBlack);
+  for (const px of [0.14, 3.05, 6.05, HOUSE.width - 0.14]) {
     addBox(g, 0.24, 1.78, 0.24, px, y0 + 0.89, HOUSE.zPatioRear, m.castConcrete, { uvScale: 0.5 });
   }
 
-  // Muros divisorios laterales del patio (x = 0.0 y x = 9.10)
-  // Lado este: desde fin de fachada trasera (-7.11) hasta fondo (-21.00)
-  addBoundsBox(g, HOUSE.width - 0.22, HOUSE.width, y0, y0 + 1.05, HOUSE.zPatioRear, HOUSE.zCoreRearExt, m.castConcrete, { uvScale: 0.5 });
-  addBoundsBox(g, HOUSE.width - 0.13, HOUSE.width - 0.09, y0 + 1.05, y0 + 1.72, HOUSE.zPatioRear, HOUSE.zCoreRearExt, m.glassSmoked);
-  // Lado oeste: desde fin de cocina (-12.25) hasta escalera salida (-14.55)
-  addBoundsBox(g, 0.0, 0.22, y0, y0 + 1.05, -14.55, HOUSE.zWingRearExt, m.castConcrete, { uvScale: 0.5 });
-  addBoundsBox(g, 0.09, 0.13, y0 + 1.05, y0 + 1.72, -14.55, HOUSE.zWingRearExt, m.glassSmoked);
+  // Muros divisorios laterales del patio (estrictamente separados de suelo y muro trasero)
+  addBoundsBox(g, HOUSE.width - 0.22, HOUSE.width - 0.015, y0 - 0.04, y0 + 1.05, HOUSE.zPatioRear + 0.125, HOUSE.zCoreRearExt, m.castConcrete, { uvScale: 0.5 });
+  addBoundsBox(g, HOUSE.width - 0.135, HOUSE.width - 0.095, y0 + 1.055, y0 + 1.72, HOUSE.zPatioRear + 0.125, HOUSE.zCoreRearExt, m.glassSmoked);
+  addBoundsBox(g, 0.015, 0.22, y0 - 0.04, y0 + 1.05, -14.84, HOUSE.zWingRearExt, m.castConcrete, { uvScale: 0.5 });
+  addBoundsBox(g, 0.095, 0.135, y0 + 1.055, y0 + 1.72, -14.84, HOUSE.zWingRearExt, m.glassSmoked);
 
   // Tumbona blanca de jardín en el césped (exactamente como urbanizacion_3.jpg)
   const lounger = new THREE.Group();
@@ -321,57 +311,52 @@ function buildNeighborUnit(parent, offsetX, m) {
   const g = new THREE.Group();
   g.position.x = offsetX;
 
-  const W = HOUSE.width;
+  const x0 = 0.03;             // Margen de 3 cm respecto a medianeras para CERO Z-fighting entre adosados
+  const x1 = HOUSE.width - 0.03;
   const yP0 = HOUSE.yP0;
   const yP1 = HOUSE.yP1;
   const yRoof = HOUSE.yRoof;
 
-  // Volumen principal 2 plantas + terraza retranqueada
-  // Planta Baja fachada oscura + ventanas reflectantes
-  addBoundsBox(g, 0.0, W, 0.0, yP1, HOUSE.zCoreRearExt, -0.02, m.darkSlate, { uvScale: 0.48 });
-  // Zócalo inferior travertino
-  addBoundsBox(g, 0.0, W, yP0, yP0 + 0.90, -0.05, 0.02, m.facadeStone, { uvScale: 0.45 });
-  // Ventanas reflectantes PB
-  addBoundsBox(g, 3.1, 5.5, yP0 + 0.05, yP0 + 2.4, -0.02, 0.04, m.glassClear, { castShadow: false });
-  addBoundsBox(g, 6.9, 8.3, yP0 + 0.92, yP0 + 2.38, -0.02, 0.04, m.glassClear, { castShadow: false });
+  // Planta Baja cuerpo oscuro y zócalo inferior sin solape en Z
+  addBoundsBox(g, x0, x1, 0.0, yP1 - 0.31, HOUSE.zCoreRearExt, -0.06, m.darkSlate, { uvScale: 0.48 });
+  addBoundsBox(g, x0 + 0.28, x1 - 0.28, yP0, yP0 + 0.90, -0.055, -0.005, m.facadeStone, { uvScale: 0.45 });
+  addBoundsBox(g, 3.1, 5.5, yP0 + 0.05, yP0 + 2.4, -0.04, -0.01, m.glassClear, { castShadow: false });
+  addBoundsBox(g, 6.9, 8.3, yP0 + 0.92, yP0 + 2.38, -0.04, -0.01, m.glassClear, { castShadow: false });
 
-  // Pilares travertino medianeros y forjado vuelo P1
-  addBoundsBox(g, 0.0, 0.28, 0.0, HOUSE.yParapetTop, -0.05, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, W - 0.28, W, 0.0, HOUSE.yParapetTop, -0.05, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 0.0, W, yP1 - 0.30, yP1 + 0.42, HOUSE.zP1FrontRight, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 0.2, W - 0.2, yP1 + 0.42, yP1 + 1.08, HOUSE.zP1Overhang - 0.12, HOUSE.zP1Overhang - 0.08, m.glassSmoked);
+  // Pilares travertino medianeros y forjado vuelo P1 sin solape
+  addBoundsBox(g, x0, x0 + 0.24, 0.0, HOUSE.yParapetTop, -0.05, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, x1 - 0.24, x1, 0.0, HOUSE.yParapetTop, -0.05, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, x0 + 0.245, x1 - 0.245, yP1 - 0.30, yP1 + 0.42, HOUSE.zP1FrontRight, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, x0 + 0.26, x1 - 0.26, yP1 + 0.425, yP1 + 1.08, HOUSE.zP1Overhang - 0.12, HOUSE.zP1Overhang - 0.08, m.glassSmoked);
 
-  // Volumen Planta Primera retranqueado + fachada trasera con voladizo
-  addBoundsBox(g, 0.0, W, yP1, yRoof, HOUSE.zP1RearRightExt, HOUSE.zP1FrontRight, m.darkSlate, { uvScale: 0.5 });
-  addBoundsBox(g, 4.1, 5.5, yP1 + 0.05, yP1 + 2.38, HOUSE.zP1FrontRight - 0.02, HOUSE.zP1FrontRight + 0.04, m.glassClear, { castShadow: false });
-  addBoundsBox(g, 6.5, 7.9, yP1 + 0.05, yP1 + 2.38, HOUSE.zP1FrontRight - 0.02, HOUSE.zP1FrontRight + 0.04, m.glassClear, { castShadow: false });
+  // Volumen Planta Primera retranqueado
+  addBoundsBox(g, x0, x1, yP1 + 0.43, yRoof - 0.36, HOUSE.zP1RearRightExt, HOUSE.zP1FrontRight - 0.04, m.darkSlate, { uvScale: 0.5 });
+  addBoundsBox(g, 4.1, 5.5, yP1 + 0.45, yP1 + 2.38, HOUSE.zP1FrontRight - 0.03, HOUSE.zP1FrontRight, m.glassClear, { castShadow: false });
+  addBoundsBox(g, 6.5, 7.9, yP1 + 0.45, yP1 + 2.38, HOUSE.zP1FrontRight - 0.03, HOUSE.zP1FrontRight, m.glassClear, { castShadow: false });
 
-  // Ala trasera saliente (cocina + dorm 2) igual que urbanizacion_3.jpg
-  addBoundsBox(g, 0.0, 3.93, yP0, yP1, HOUSE.zWingRearExt, HOUSE.zCoreRearExt, m.facadeStone, { uvScale: 0.45 });
-  addBoundsBox(g, 0.0, 2.95, yP1, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zP1RearRightExt, m.facadeStone, { uvScale: 0.45 });
-  // Ventanas traseras vecinas
-  addBoundsBox(g, 0.4, 3.4, yP0 + 1.0, yP0 + 2.28, HOUSE.zWingRearExt - 0.03, HOUSE.zWingRearExt + 0.02, m.glassClear, { castShadow: false });
-  addBoundsBox(g, 1.0, 2.4, yP1 + 0.9, yP1 + 2.3, HOUSE.zWingRearExt - 0.03, HOUSE.zWingRearExt + 0.02, m.glassClear, { castShadow: false });
-  addBoundsBox(g, 6.1, 7.5, yP1 + 0.9, yP1 + 2.3, HOUSE.zP1RearRightExt - 0.03, HOUSE.zP1RearRightExt + 0.02, m.glassClear, { castShadow: false });
-  // Repisas traseras travertino
-  addBoundsBox(g, 2.95, W, yP1 - 0.30, yP1 + 0.72, HOUSE.zPorchCoverEnd, HOUSE.zP1RearRightExt, m.facadeStone, { uvScale: 0.45 });
+  // Ala trasera saliente (sin solapar con cuerpo central)
+  addBoundsBox(g, x0, 3.93, yP0, yP1 - 0.02, HOUSE.zWingRearExt, HOUSE.zCoreRearExt - 0.02, m.facadeStone, { uvScale: 0.45 });
+  addBoundsBox(g, x0, 2.95, yP1, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zP1RearRightExt - 0.02, m.facadeStone, { uvScale: 0.45 });
+  addBoundsBox(g, 0.4, 3.4, yP0 + 1.0, yP0 + 2.28, HOUSE.zWingRearExt - 0.04, HOUSE.zWingRearExt - 0.01, m.glassClear, { castShadow: false });
+  addBoundsBox(g, 1.0, 2.4, yP1 + 0.9, yP1 + 2.3, HOUSE.zWingRearExt - 0.04, HOUSE.zWingRearExt - 0.01, m.glassClear, { castShadow: false });
+  addBoundsBox(g, 6.1, 7.5, yP1 + 0.9, yP1 + 2.3, HOUSE.zP1RearRightExt - 0.04, HOUSE.zP1RearRightExt - 0.01, m.glassClear, { castShadow: false });
+  addBoundsBox(g, 2.97, x1, yP1 - 0.30, yP1 + 0.72, HOUSE.zPorchCoverEnd, HOUSE.zP1RearRightExt - 0.02, m.facadeStone, { uvScale: 0.45 });
 
   // Cornisa superior y cubierta de grava
-  addBoundsBox(g, 0.0, W, yRoof - 0.35, HOUSE.yParapetTop, HOUSE.zP1Overhang - 0.28, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 0.2, W - 0.2, yRoof, yRoof + 0.08, HOUSE.zP1RearRightExt, HOUSE.zP1Overhang - 0.28, m.gravel, { uvScale: 0.9, castShadow: false });
-  addBox(g, 0.65, 0.72, 0.45, 2.25, yRoof + 0.36, -6.5, m.facadeStone);
+  addBoundsBox(g, x0 + 0.245, x1 - 0.245, yRoof - 0.35, HOUSE.yParapetTop, HOUSE.zP1Overhang - 0.28, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, x0 + 0.25, x1 - 0.25, yRoof, yRoof + 0.06, HOUSE.zP1RearRightExt + 0.05, HOUSE.zP1Overhang - 0.29, m.gravel, { uvScale: 0.9, castShadow: false });
+  addBox(g, 0.65, 0.72, 0.45, 2.25, yRoof + 0.38, -6.5, m.facadeStone);
 
-  // Terraza delantera, jardín, valla de calle y patio trasero vecino
-  addBoundsBox(g, 0.0, W, 0.0, yP0, 0.0, HOUSE.zTerraceFront, m.outdoorTile, { uvScale: 0.85 });
-  addBoundsBox(g, 1.85, W, yP0, yP0 + 0.45, HOUSE.zTerraceFront, HOUSE.zTerraceFront + 0.20, m.facadeStone, { uvScale: 0.45 });
-  addBoundsBox(g, 1.85, W, yP0 + 0.45, yP0 + 0.92, HOUSE.zTerraceFront + 0.09, HOUSE.zTerraceFront + 0.13, m.glassSmoked);
-  addBoundsBox(g, 0.15, W - 0.15, 0.0, 0.22, HOUSE.zTerraceFront + 0.20, HOUSE.zGardenFront, m.grass, { uvScale: 0.65, castShadow: false });
-  addBoundsBox(g, 0.0, W, 0.0, 0.86, HOUSE.zStreetWall - 0.10, HOUSE.zStreetWall + 0.10, m.castConcrete, { uvScale: 0.5 });
-  addBoundsBox(g, 0.2, W - 0.2, 0.86, 1.56, HOUSE.zStreetWall - 0.02, HOUSE.zStreetWall + 0.02, m.glassSmoked);
-  addBoundsBox(g, 0.0, W, 0.0, yP0, HOUSE.zPatioRear, HOUSE.zCoreRearExt, m.grass, { uvScale: 0.65, castShadow: false });
-  addBoundsBox(g, 0.0, W, yP0, yP0 + 1.05, HOUSE.zPatioRear - 0.12, HOUSE.zPatioRear + 0.12, m.castConcrete, { uvScale: 0.5 });
+  // Terraza delantera, jardín, valla de calle y patio trasero vecino (todos disjuntos)
+  addBoundsBox(g, x0 + 0.245, x1 - 0.245, 0.0, yP0, 0.01, HOUSE.zTerraceFront, m.outdoorTile, { uvScale: 0.85 });
+  addBoundsBox(g, 1.85, x1 - 0.245, 0.0, yP0 + 0.45, HOUSE.zTerraceFront + 0.01, HOUSE.zTerraceFront + 0.20, m.facadeStone, { uvScale: 0.45 });
+  addBoundsBox(g, 1.85, x1 - 0.245, yP0 + 0.455, yP0 + 0.92, HOUSE.zTerraceFront + 0.09, HOUSE.zTerraceFront + 0.13, m.glassSmoked);
+  addBoundsBox(g, x0 + 0.15, x1 - 0.15, 0.0, 0.22, HOUSE.zTerraceFront + 0.21, HOUSE.zStreetWall - 0.11, m.grass, { uvScale: 0.65, castShadow: false });
+  addBoundsBox(g, x0, x1, 0.0, 0.86, HOUSE.zStreetWall - 0.09, HOUSE.zStreetWall + 0.09, m.castConcrete, { uvScale: 0.5 });
+  addBoundsBox(g, x0 + 0.2, x1 - 0.2, 0.865, 1.56, HOUSE.zStreetWall - 0.02, HOUSE.zStreetWall + 0.02, m.glassSmoked);
+  addBoundsBox(g, x0, x1, 0.0, yP0 - 0.02, HOUSE.zPatioRear + 0.13, HOUSE.zCoreRearExt - 0.02, m.grass, { uvScale: 0.65, castShadow: false });
+  addBoundsBox(g, x0, x1, yP0, yP0 + 1.05, HOUSE.zPatioRear - 0.09, HOUSE.zPatioRear + 0.09, m.castConcrete, { uvScale: 0.5 });
 
-  // Ciprés y vegetación en vecinos para ritmo natural de urbanización
   addCypress(g, 8.2, 0.22, 3.3, 4.7, m);
   addDwarfPalm(g, 4.5, 0.22, 4.5, 0.9, m);
 

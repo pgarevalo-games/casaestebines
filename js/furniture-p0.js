@@ -120,7 +120,7 @@ export function addModernBathroomFixtures(parent, opts, m) {
   // --- DUCHA DE OBRA + MAMPARA DE CRISTAL TRANSPARENTE ---
   const { x0, x1, z0, z1, glassSide } = shower;
   // Plato de ducha extraplano blanco/resina
-  addBoundsBox(parent, x0, x1, y0, y0 + 0.035, z0, z1, m.ceramicWhite);
+  addBoundsBox(parent, x0 + 0.004, x1 - 0.004, y0 + 0.003, y0 + 0.038, z0 + 0.004, z1 - 0.004, m.ceramicWhite);
   // Rociador lluvia negro mate en techo/pared
   const shCx = (x0 + x1) * 0.5;
   const shCz = (z0 + z1) * 0.5;
@@ -159,8 +159,8 @@ export function buildFurnitureP0(scene, m) {
   // 1. SALÓN-COMEDOR (21.16 m²)
   // =========================================================================
 
-  // Alfombra suave tejida en zona de estar
-  addBoundsBox(g, 2.75, 5.45, y0, y0 + 0.018, -3.55, -0.80, m.rugWarm, { uvScale: 1.2, castShadow: false });
+  // Alfombra suave tejida en zona de estar (despegada 3 mm para cero Z-fighting)
+  addBoundsBox(g, 2.75, 5.45, y0 + 0.003, y0 + 0.020, -3.55, -0.80, m.rugWarm, { uvScale: 1.2, castShadow: false });
 
   // Sofá amplio contemporáneo en L (tapizado lino cálido arena) mirando hacia el mueble TV (Este) y hacia el frente
   // Módulo principal contra el tabique del vestíbulo (x = 2.60..3.52, z = -0.85..-2.75)
@@ -275,10 +275,10 @@ export function buildFurnitureP0(scene, m) {
   // =========================================================================
   // 3. DORMITORIO 4 (12.40 m² — Invitados + Despacho familiar)
   // =========================================================================
-  // Cama doble moderna contra medianera este (x = 7.05..8.94, z = -2.20..-3.65, según plano)
-  addBoundsBox(g, 7.02, 8.95, y0 + 0.14, y0 + 0.34, -3.65, -2.15, m.oakFurniture);
-  addBoundsBox(g, 7.08, 8.92, y0 + 0.34, y0 + 0.54, -3.60, -2.20, m.linenCream);
-  addBoundsBox(g, 7.06, 8.32, y0 + 0.36, y0 + 0.57, -3.62, -2.18, m.linenTaupe); // Colcha lino
+  // Cama doble moderna contra medianera este (capas separadas sin Z-fighting)
+  addBoundsBox(g, 7.02, 8.94, y0 + 0.14, y0 + 0.34, -3.65, -2.15, m.oakFurniture);
+  addBoundsBox(g, 7.08, 8.90, y0 + 0.342, y0 + 0.535, -3.60, -2.20, m.linenCream);
+  addBoundsBox(g, 7.05, 8.32, y0 + 0.538, y0 + 0.585, -3.63, -2.17, m.linenTaupe); // Colcha lino sobre colchón
   // Cabecero tapizado en pared este + almohadas
   addBoundsBox(g, 8.86, 8.96, y0 + 0.34, y0 + 1.18, -3.72, -2.08, m.sofaFabric);
   addBox(g, 0.36, 0.14, 0.62, 8.66, y0 + 0.61, -2.55, m.linenCream);

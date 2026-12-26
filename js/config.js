@@ -102,8 +102,8 @@ export const CAMERA = {
   eyeHeight: 1.70,        // Altura exacta de ojos sobre suelo o peldaño (1.70 m)
   fovLandscape: 62,       // FOV vertical realista para arquitectura en horizontal
   fovPortrait: 70,        // Ajuste suave automático para móvil vertical
-  near: 0.08,
-  far: 180,
+  near: 0.14,             // Mayor precisión de Z-buffer para evitar parpadeos en móviles
+  far: 165,
   maxPixelRatio: 2,
   pitchMin: -1.15,        // ~ -66°
   pitchMax: 1.15,         // ~ +66°

@@ -54,9 +54,9 @@ export function buildFurnitureSotano(scene, m) {
   // =========================================================================
   // 1. GARAJE (41.67 m², x = 1.125..8.975, z = -1.86..-6.96)
   // =========================================================================
-  // Líneas pintadas delimitando las 2 plazas de 3.00 x 5.00 m (planta_sotano.png)
+  // Líneas pintadas delimitando las 2 plazas de 3.00 x 5.00 m (elevadas 4 mm para cero Z-fighting)
   for (const lx of [1.45, 4.45, 4.75, 7.75]) {
-    addBoundsBox(g, lx - 0.035, lx + 0.035, y0, y0 + 0.006, -6.72, -2.05, m.whiteLacquered, { castShadow: false });
+    addBoundsBox(g, lx - 0.035, lx + 0.035, y0 + 0.004, y0 + 0.010, -6.72, -2.05, m.whiteLacquered, { castShadow: false });
   }
   // Coche familiar aparcado en plaza oeste (x = 2.95) dejando despejado acceso al vestíbulo (x = 6.9)
   addMinimalistCar(g, 2.95, y0, -4.40, m);

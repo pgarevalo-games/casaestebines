@@ -104,7 +104,7 @@ export function buildKitchen(scene, m) {
   addBox(g, 0.012, 0.015, 0.12, xLeft + 0.64, y0 + 1.66, -7.84, m.ledNeutral, { castShadow: false });
 
   // [3] Lavadora integrada / vista bajo encimera (60 cm: z = -8.36 .. -8.98, fiel al render cocina_idea.jpg)
-  addBoundsBox(g, xLeft + 0.02, xLeft + 0.60, y0 + 0.02, y0 + 0.86, -8.97, -8.37, m.whiteLacquered);
+  addBoundsBox(g, xLeft + 0.015, xLeft + 0.60, y0 + 0.005, y0 + 0.86, -8.97, -8.37, m.whiteLacquered);
   // Puerta ojo de buey lavadora + panel de control superior
   const drumRing = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, 0.03, 20), m.aluminumBlack);
   drumRing.rotation.z = Math.PI * 0.5;
@@ -116,22 +116,22 @@ export function buildKitchen(scene, m) {
   g.add(drumGlass);
   addBox(g, 0.015, 0.08, 0.52, xLeft + 0.605, y0 + 0.78, -8.67, m.kitchenCabinet, { castShadow: false });
 
-  // [4, 5, 6] Muebles bajos pared izquierda (desde z = -8.98 hasta esquina norte -11.40)
-  addBoundsBox(g, xLeft, xLeft + 0.60, y0 + 0.10, y0 + cabH, zNorth + 0.60, -8.98, m.kitchenCabinet);
-  addBoundsBox(g, xLeft, xLeft + 0.54, y0, y0 + 0.10, zNorth + 0.60, -8.98, m.kitchenCabinet);
+  // [4, 5, 6] Muebles bajos pared izquierda (desde z = -8.98 hasta esquina norte -11.39 sin solapar con mueble norte)
+  addBoundsBox(g, xLeft + 0.01, xLeft + 0.60, y0 + 0.10, y0 + cabH - 0.002, zNorth + 0.61, -8.98, m.kitchenCabinet);
+  addBoundsBox(g, xLeft + 0.01, xLeft + 0.54, y0 + 0.002, y0 + 0.10, zNorth + 0.61, -8.98, m.kitchenCabinet);
   // Líneas de módulos sin tirador (sistema gola horizontal y verticales)
-  addBoundsBox(g, xLeft + 0.595, xLeft + 0.605, y0 + cabH - 0.04, y0 + cabH - 0.015, zNorth + 0.60, -8.98, m.matteBlackMetal, { castShadow: false });
+  addBoundsBox(g, xLeft + 0.598, xLeft + 0.606, y0 + cabH - 0.04, y0 + cabH - 0.015, zNorth + 0.61, -8.98, m.matteBlackMetal, { castShadow: false });
   for (const mz of [-9.58, -10.18, -10.80]) {
-    addBox(g, 0.006, cabH - 0.12, 0.006, xLeft + 0.603, y0 + 0.48, mz, m.matteBlackMetal, { castShadow: false });
+    addBox(g, 0.006, cabH - 0.12, 0.006, xLeft + 0.604, y0 + 0.48, mz, m.matteBlackMetal, { castShadow: false });
   }
 
-  // Encimera Calacatta continua en pared izquierda (z = -8.36 .. -11.40)
-  addBoundsBox(g, xLeft, xLeft + 0.63, y0 + cabH, counterTop, zNorth + 0.60, -8.36, m.marbleCounter, { uvScale: 0.7 });
+  // Encimera Calacatta continua en pared izquierda (z = -8.36 .. -11.37 sin solapar con encimera norte)
+  addBoundsBox(g, xLeft + 0.008, xLeft + 0.63, y0 + cabH, counterTop, zNorth + 0.635, -8.365, m.marbleCounter, { uvScale: 0.7 });
   // Salpicadero / frontal de pared en el mismo cuarzo Calacatta hasta los muebles altos
-  addBoundsBox(g, xLeft, xLeft + 0.025, counterTop, y0 + 1.50, zNorth + 0.60, -8.36, m.marbleCounter, { uvScale: 0.7, castShadow: false });
+  addBoundsBox(g, xLeft + 0.008, xLeft + 0.028, counterTop + 0.002, y0 + 1.495, zNorth + 0.635, -8.365, m.marbleCounter, { uvScale: 0.7, castShadow: false });
 
   // [5] Placa de inducción negra en pared izquierda (60 cm: z = -9.58 .. -10.18)
-  addBoundsBox(g, xLeft + 0.08, xLeft + 0.58, counterTop, counterTop + 0.008, -10.18, -9.58, m.blackGlassAppliance, { castShadow: false });
+  addBoundsBox(g, xLeft + 0.08, xLeft + 0.58, counterTop + 0.002, counterTop + 0.01, -10.18, -9.58, m.blackGlassAppliance, { castShadow: false });
   // Zonas de cocción sutiles
   for (const [bx, bz, r] of [
     [xLeft + 0.22, -9.74, 0.085],
@@ -141,32 +141,32 @@ export function buildKitchen(scene, m) {
   ]) {
     const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.005, r, 24), m.stainlessSteel);
     ring.rotation.x = -Math.PI * 0.5;
-    ring.position.set(bx, counterTop + 0.01, bz);
+    ring.position.set(bx, counterTop + 0.013, bz);
     g.add(ring);
   }
 
-  // Muebles altos pared izquierda (z = -8.36 .. -11.96, y = 1.50 .. techo 2.45) + LED inferior cálido
-  addBoundsBox(g, xLeft, xLeft + 0.36, y0 + 1.50, ceilH, -11.96, -8.36, m.kitchenCabinet);
+  // Muebles altos pared izquierda (z = -8.365 .. -11.96, y = 1.50 .. techo 2.44) + LED inferior cálido
+  addBoundsBox(g, xLeft + 0.008, xLeft + 0.36, y0 + 1.50, ceilH - 0.008, -11.96, -8.365, m.kitchenCabinet);
   // Tira LED indirecta cálida bajo muebles altos (fiel al ambiente cálido de cocina_idea.jpg)
-  addBoundsBox(g, xLeft + 0.16, xLeft + 0.20, y0 + 1.49, y0 + 1.50, -11.60, -8.40, m.ledWarm, { castShadow: false });
+  addBoundsBox(g, xLeft + 0.16, xLeft + 0.20, y0 + 1.488, y0 + 1.498, -11.60, -8.40, m.ledWarm, { castShadow: false });
 
   // =========================================================================
   // 2. PARED NORTE BAJO VENTANA PANORÁMICA V8-II (Z = -11.40 .. -12.00)
   // =========================================================================
-  // [6-9] Muebles bajos de pared a pared (x = 0.125 .. 3.685)
-  addBoundsBox(g, xLeft, xRight, y0 + 0.10, y0 + cabH, zNorth, zNorth + 0.60, m.kitchenCabinet);
-  addBoundsBox(g, xLeft, xRight, y0, y0 + 0.10, zNorth, zNorth + 0.54, m.kitchenCabinet);
-  addBoundsBox(g, xLeft + 0.60, xRight, y0 + cabH - 0.04, y0 + cabH - 0.015, zNorth + 0.595, zNorth + 0.605, m.matteBlackMetal, { castShadow: false });
+  // [6-9] Muebles bajos de pared a pared (x = 0.135 .. 3.675)
+  addBoundsBox(g, xLeft + 0.01, xRight - 0.01, y0 + 0.10, y0 + cabH - 0.002, zNorth + 0.01, zNorth + 0.60, m.kitchenCabinet);
+  addBoundsBox(g, xLeft + 0.01, xRight - 0.01, y0 + 0.002, y0 + 0.10, zNorth + 0.01, zNorth + 0.54, m.kitchenCabinet);
+  addBoundsBox(g, xLeft + 0.61, xRight - 0.01, y0 + cabH - 0.04, y0 + cabH - 0.015, zNorth + 0.598, zNorth + 0.606, m.matteBlackMetal, { castShadow: false });
   for (const mx of [1.45, 2.28, 2.94]) {
-    addBox(g, 0.006, cabH - 0.12, 0.006, mx, y0 + 0.48, zNorth + 0.603, m.matteBlackMetal, { castShadow: false });
+    addBox(g, 0.006, cabH - 0.12, 0.006, mx, y0 + 0.48, zNorth + 0.604, m.matteBlackMetal, { castShadow: false });
   }
 
-  // Encimera Calacatta norte (dejando hueco visual para el fregadero)
+  // Encimera Calacatta norte (dejando hueco limpio para el fregadero sin caras coplanares)
   const sinkX0 = 1.56, sinkX1 = 2.22;
-  addBoundsBox(g, xLeft, sinkX0, y0 + cabH, counterTop, zNorth, zNorth + 0.63, m.marbleCounter, { uvScale: 0.7 });
-  addBoundsBox(g, sinkX1, xRight, y0 + cabH, counterTop, zNorth, zNorth + 0.63, m.marbleCounter, { uvScale: 0.7 });
-  addBoundsBox(g, sinkX0, sinkX1, y0 + cabH, counterTop, zNorth, zNorth + 0.10, m.marbleCounter, { uvScale: 0.7 });
-  addBoundsBox(g, sinkX0, sinkX1, y0 + cabH, counterTop, zNorth + 0.52, zNorth + 0.63, m.marbleCounter, { uvScale: 0.7 });
+  addBoundsBox(g, xLeft + 0.008, sinkX0, y0 + cabH, counterTop, zNorth + 0.008, zNorth + 0.632, m.marbleCounter, { uvScale: 0.7 });
+  addBoundsBox(g, sinkX1, xRight - 0.008, y0 + cabH, counterTop, zNorth + 0.008, zNorth + 0.632, m.marbleCounter, { uvScale: 0.7 });
+  addBoundsBox(g, sinkX0, sinkX1, y0 + cabH, counterTop, zNorth + 0.008, zNorth + 0.10, m.marbleCounter, { uvScale: 0.7 });
+  addBoundsBox(g, sinkX0, sinkX1, y0 + cabH, counterTop, zNorth + 0.52, zNorth + 0.632, m.marbleCounter, { uvScale: 0.7 });
 
   // [7] Fregadero bajo encimera (80 cm) + grifo negro mate de caño alto bajo ventana
   addBoundsBox(g, sinkX0, sinkX1, y0 + cabH - 0.14, y0 + cabH + 0.005, zNorth + 0.10, zNorth + 0.52, m.matteBlackMetal);

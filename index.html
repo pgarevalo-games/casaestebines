@@ -38,7 +38,7 @@
         Entrar a la visita
       </button>
 
-      <p class="loader-hint">Arrastra con un dedo para mirar · Toca los círculos del suelo para avanzar</p>
+      <p class="loader-hint">Escritorio: flechas ↑ ↓ ← → · Móvil: joystick virtual y arrastra para mirar</p>
     </div>
   </div>
 
@@ -86,13 +86,16 @@
       <button class="floor-btn" type="button" data-floor="P1" title="Planta Primera">P1</button>
     </div>
 
-    <!-- Indicación táctil discreta al iniciar (desaparece al tocar) -->
-    <div id="touch-hint" class="touch-hint" aria-hidden="true">
-      Arrastra para mirar · Toca los círculos del suelo para moverte
+    <!-- Joystick virtual minimalista (visible únicamente en dispositivos táctiles móviles) -->
+    <div id="mobile-joystick" class="mobile-joystick" role="application" aria-label="Joystick virtual para caminar">
+      <div class="joystick-ring" aria-hidden="true"></div>
+      <div id="joystick-knob" class="joystick-knob" aria-hidden="true"></div>
     </div>
 
-    <!-- Etiqueta limpia al pasar el ratón por un hotspot en escritorio -->
-    <div id="hotspot-tooltip" class="hotspot-tooltip" aria-hidden="true"></div>
+    <!-- Indicación discreta al iniciar (desaparece al moverse o tocar) -->
+    <div id="touch-hint" class="touch-hint" aria-hidden="true">
+      Flechas ↑ ↓ ← → o joystick móvil para caminar · Arrastra para mirar en 360°
+    </div>
   </div>
 
   <script type="module" src="./app.js"></script>

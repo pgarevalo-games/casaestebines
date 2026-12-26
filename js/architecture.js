@@ -34,67 +34,61 @@ function buildStaircases(parent, m) {
   const stairGroup = new THREE.Group();
   stairGroup.name = 'Escaleras';
 
-  const x0 = HOUSE.xMin;         // 0.125
-  const x1 = HOUSE.xStairRight;  // 1.025
-  const stairW = x1 - x0;        // 0.90 m
+  const x0 = HOUSE.xMin + 0.006;         // 0.131 (sin coplanaridad con pared oeste)
+  const x1 = HOUSE.xStairRight - 0.004;  // 1.021
 
   // --- TRAMO 1: PLANTA SÓTANO (-1.92) -> PLANTA BAJA (+0.93), ΔY = 2.85 m ---
-  // 14 peldaños rectos hacia -Z (z = -1.86 .. -5.96) + 2 compensados girando al Este en z = -5.96..-6.86
   const s1Count = 14;
   const s1Rise = (HOUSE.yP0 - HOUSE.ySotano) / 16; // 0.1781 m
   const s1Run = 4.10 / s1Count; // 0.2928 m
 
   for (let i = 0; i < s1Count; i++) {
     const yTop = HOUSE.ySotano + (i + 1) * s1Rise;
-    const yBot = Math.max(HOUSE.ySotano, yTop - s1Rise - 0.14);
+    const yBot = Math.max(HOUSE.ySotano + 0.004, yTop - s1Rise - 0.10);
     const zFront = -1.86 - i * s1Run;
-    const zBack = zFront - s1Run - 0.02;
-    // Contrahuella y cuerpo estructural
-    addBoundsBox(stairGroup, x0, x1, yBot, yTop - 0.035, zBack, zFront, m.whiteLacquered);
-    // Huella de roble natural
-    addBoundsBox(stairGroup, x0, x1, yTop - 0.035, yTop, zBack, zFront + 0.015, m.oakFloor, { uvScale: 0.7 });
+    const zBack = zFront - s1Run + 0.002;
+    addBoundsBox(stairGroup, x0, x1, yBot, yTop - 0.036, zBack, zFront, m.whiteLacquered);
+    addBoundsBox(stairGroup, x0 - 0.002, x1 + 0.002, yTop - 0.036, yTop, zBack - 0.002, zFront + 0.014, m.oakFloor, { uvScale: 0.7 });
   }
   // Compensado superior tramo 1 (2 peldaños girando hacia +X en PB zona de paso)
   const w1Y = HOUSE.ySotano + 15 * s1Rise;
-  addBoundsBox(stairGroup, x0, x1, w1Y - 0.22, w1Y - 0.035, -6.86, -5.96, m.whiteLacquered);
-  addBoundsBox(stairGroup, x0, x1, w1Y - 0.035, w1Y, -6.86, -5.96, m.oakFloor, { uvScale: 0.7 });
-  // Último escalón rasante entrando a PB
-  addBoundsBox(stairGroup, x1 - 0.24, x1 + 0.04, w1Y, HOUSE.yP0, -6.86, -5.96, m.oakFloor, { uvScale: 0.7 });
+  addBoundsBox(stairGroup, x0, x1 - 0.26, w1Y - 0.20, w1Y - 0.036, -6.85, -5.96, m.whiteLacquered);
+  addBoundsBox(stairGroup, x0 - 0.002, x1 - 0.26, w1Y - 0.036, w1Y, -6.85, -5.96, m.oakFloor, { uvScale: 0.7 });
+  addBoundsBox(stairGroup, x1 - 0.26, x1 + 0.02, w1Y - 0.16, HOUSE.yP0 - 0.002, -6.85, -5.96, m.oakFloor, { uvScale: 0.7 });
 
-  // Zanca / murete de protección en Sótano separando escalera del Garaje
-  addBoundsBox(stairGroup, x1, x1 + 0.10, HOUSE.ySotano, HOUSE.yP0, -6.86, -1.86, m.garageWall);
+  // Zanca / murete de protección en Sótano separando escalera del Garaje (bajo forjado)
+  addBoundsBox(stairGroup, HOUSE.xStairRight, HOUSE.xStairRight + 0.10, HOUSE.ySotano + 0.004, HOUSE.yP0 - 0.05, -6.86, -1.86, m.garageWall);
 
   // --- TRAMO 2: PLANTA BAJA (+0.93) -> PLANTA PRIMERA (+3.93), ΔY = 3.00 m ---
-  // Arranque compensado (2 peldaños en z = -1.86..-2.76 entrando desde Este) + 13 rectos + 2 compensados arriba
   const s2Total = 17;
   const s2Rise = (HOUSE.yP1 - HOUSE.yP0) / s2Total; // 0.1765 m
 
-  // Peldaños 1 y 2 (giro de entrada desde Vestíbulo / Zona de paso)
+  // Peldaños 1 y 2 compensados sin solape (divididos limpiamente en X)
   const b1Y = HOUSE.yP0 + s2Rise;
   const b2Y = HOUSE.yP0 + 2 * s2Rise;
-  addBoundsBox(stairGroup, x0 + 0.40, x1 + 0.04, HOUSE.yP0, b1Y - 0.035, -2.76, -1.86, m.whiteLacquered);
-  addBoundsBox(stairGroup, x0 + 0.40, x1 + 0.04, b1Y - 0.035, b1Y, -2.76, -1.86, m.oakFloor, { uvScale: 0.7 });
+  addBoundsBox(stairGroup, x0 + 0.44, x1 + 0.02, HOUSE.yP0 + 0.004, b1Y - 0.036, -2.755, -1.865, m.whiteLacquered);
+  addBoundsBox(stairGroup, x0 + 0.44, x1 + 0.02, b1Y - 0.036, b1Y, -2.755, -1.865, m.oakFloor, { uvScale: 0.7 });
 
-  addBoundsBox(stairGroup, x0, x1, HOUSE.yP0 + 0.08, b2Y - 0.035, -2.76, -1.86, m.whiteLacquered);
-  addBoundsBox(stairGroup, x0, x1, b2Y - 0.035, b2Y, -2.76, -1.86, m.oakFloor, { uvScale: 0.7 });
+  addBoundsBox(stairGroup, x0, x0 + 0.438, HOUSE.yP0 + 0.08, b2Y - 0.036, -2.755, -1.865, m.whiteLacquered);
+  addBoundsBox(stairGroup, x0, x0 + 0.438, b2Y - 0.036, b2Y, -2.755, -1.865, m.oakFloor, { uvScale: 0.7 });
 
-  // 13 peldaños rectos subiendo hacia Norte (z = -2.76 .. -5.96)
+  // 13 peldaños rectos subiendo hacia Norte (z = -2.76 .. -5.96) sin caras solapadas
   const s2Straight = 13;
   const s2Run = 3.20 / s2Straight; // 0.246 m
   for (let i = 0; i < s2Straight; i++) {
     const stepNum = i + 3;
     const yTop = HOUSE.yP0 + stepNum * s2Rise;
-    const yBot = yTop - s2Rise - 0.16;
+    const yBot = yTop - s2Rise - 0.12;
     const zFront = -2.76 - i * s2Run;
-    const zBack = zFront - s2Run - 0.02;
-    addBoundsBox(stairGroup, x0, x1, yBot, yTop - 0.035, zBack, zFront, m.whiteLacquered);
-    addBoundsBox(stairGroup, x0, x1, yTop - 0.035, yTop, zBack, zFront + 0.015, m.oakFloor, { uvScale: 0.7 });
+    const zBack = zFront - s2Run + 0.002;
+    addBoundsBox(stairGroup, x0, x1, yBot, yTop - 0.036, zBack, zFront, m.whiteLacquered);
+    addBoundsBox(stairGroup, x0 - 0.002, x1 + 0.002, yTop - 0.036, yTop, zBack - 0.002, zFront + 0.014, m.oakFloor, { uvScale: 0.7 });
   }
 
   // Compensado superior tramo 2 (desembarco hacia Este en Pasillo P1)
   const t1Y = HOUSE.yP0 + 16 * s2Rise;
-  addBoundsBox(stairGroup, x0, x1, t1Y - 0.20, t1Y - 0.035, -6.86, -5.96, m.whiteLacquered);
-  addBoundsBox(stairGroup, x0, x1, t1Y - 0.035, t1Y, -6.86, -5.96, m.oakFloor, { uvScale: 0.7 });
+  addBoundsBox(stairGroup, x0, x1, t1Y - 0.18, t1Y - 0.036, -6.85, -5.962, m.whiteLacquered);
+  addBoundsBox(stairGroup, x0 - 0.002, x1 + 0.002, t1Y - 0.036, t1Y, -6.85, -5.962, m.oakFloor, { uvScale: 0.7 });
 
   // Barandilla moderna en PB (cristal templado + pasamanos fino roble y postes negros)
   // Corre a lo largo del borde derecho del hueco de escalera entre z = -2.76 y z = -5.96
@@ -151,22 +145,22 @@ function buildSotano(parent, m) {
   // Solera continua de garaje, aerotermia, trastero y vial subterráneo comunitario
   addBoundsBox(g, xMin - 0.15, xMax + 0.15, y0 - 0.20, y0, HOUSE.zSotanoDrivewayEnd, HOUSE.zSotanoFront + 0.25, m.garageFloor);
 
-  // Techo estructural del sótano (excepto hueco de escalera x=0.125..1.025, z=-1.86..-6.86)
-  // Parte delantera (sobre Aerotermia, Trastero y Pasillo escalera)
-  addBoundsBox(g, xMin - 0.12, xMax + 0.12, yCeil, HOUSE.yP0, -1.86, HOUSE.zSotanoFront + 0.25, m.garageWall);
-  // Parte sobre Garaje (este de escalera)
-  addBoundsBox(g, HOUSE.xStairRight + 0.08, xMax + 0.12, yCeil, HOUSE.yP0, HOUSE.zSotanoGarageRear - 0.25, -1.86, m.garageWall);
-  // Techo vial comunitario subterráneo (bajo el patio trasero y cocina)
-  addBoundsBox(g, xMin - 0.12, xMax + 0.12, yCeil, HOUSE.yP0 - 0.05, HOUSE.zSotanoDrivewayEnd, HOUSE.zSotanoGarageRear - 0.25, m.castConcrete);
+  // Techo estructural del sótano (remata 5 cm bajo el pavimento de Planta Baja para CERO Z-fighting!)
+  const ySotSlabTop = HOUSE.yP0 - 0.05;
+  addBoundsBox(g, xMin, xMax, yCeil, ySotSlabTop, -1.86, HOUSE.zSotanoFront + 0.20, m.garageWall);
+  addBoundsBox(g, HOUSE.xStairRight + 0.10, xMax, yCeil, ySotSlabTop, HOUSE.zSotanoGarageRear - 0.22, -1.86, m.garageWall);
+  addBoundsBox(g, xMin, xMax, yCeil, ySotSlabTop, HOUSE.zSotanoDrivewayEnd, HOUSE.zSotanoGarageRear - 0.22, m.castConcrete);
 
-  // Muros perimetrales de contención de sótano
-  // Medianera oeste y este
-  addBoundsBox(g, 0.0, xMin, y0, yCeil, HOUSE.zSotanoDrivewayEnd, HOUSE.zSotanoFront + 0.20, m.garageWall);
-  addBoundsBox(g, xMax, HOUSE.width, y0, yCeil, HOUSE.zSotanoDrivewayEnd, HOUSE.zSotanoFront + 0.20, m.garageWall);
+  // Muros perimetrales de contención de sótano (sin solapar con muros interiores de Planta Baja)
+  // Medianera oeste sótano (solo donde no existe revestimiento continuo de escalera/P0: z > 0)
+  addBoundsBox(g, 0.01, xMin, y0, yCeil, 0.0, HOUSE.zSotanoFront + 0.20, m.garageWall);
+  addBoundsBox(g, 0.01, xMin, y0, yCeil, HOUSE.zSotanoDrivewayEnd, HOUSE.zWingRearExt, m.garageWall);
+  // Medianera este sótano
+  addBoundsBox(g, xMax, HOUSE.width - 0.01, y0, yCeil, HOUSE.zSotanoDrivewayEnd, HOUSE.zSotanoFront + 0.20, m.garageWall);
   // Muro delantero (sur, bajo terraza sobreelevada)
-  addBoundsBox(g, 0.0, HOUSE.width, y0, yCeil, HOUSE.zSotanoFront, HOUSE.zSotanoFront + 0.25, m.garageWall);
-  // Muro norte del vial comunitario (con puerta de salida de emergencia al fondo oeste)
-  addBoundsBox(g, 0.0, HOUSE.width, y0, yCeil, HOUSE.zSotanoDrivewayEnd - 0.25, HOUSE.zSotanoDrivewayEnd, m.castConcrete);
+  addBoundsBox(g, 0.01, HOUSE.width - 0.01, y0, yCeil, HOUSE.zSotanoFront, HOUSE.zSotanoFront + 0.22, m.garageWall);
+  // Muro norte del vial comunitario
+  addBoundsBox(g, 0.01, HOUSE.width - 0.01, y0, yCeil, HOUSE.zSotanoDrivewayEnd - 0.22, HOUSE.zSotanoDrivewayEnd, m.castConcrete);
 
   // Muro trasero del Garaje (z = -6.96) con las dos puertas seccionales PG2-II (2.80m) y PG1-II (4.45m)
   addWallWithOpenings(g, {
@@ -306,26 +300,26 @@ function buildPlantaBaja(parent, m) {
   const xMin = HOUSE.xMin;         // 0.125
   const xMax = HOUSE.xMax;         // 8.975
 
-  // === 1. SUELOS CON ACABADO REAL POR ESTANCIA ===
-  // Tarima de roble claro: Vestíbulo (z = -0.25..-1.86)
-  addBoundsBox(g, xMin, HOUSE.xLivingRight + 0.15, y0 - 0.04, y0, -1.86, 0.0, m.oakFloor, { uvScale: 0.52 });
-  // Tarima de roble claro: Zona de paso + Estar-Comedor (este de la escalera, z = -1.86..-6.92)
-  addBoundsBox(g, HOUSE.xStairRight + 0.02, HOUSE.xLivingRight + 0.12, y0 - 0.04, y0, HOUSE.zCoreRear - 0.08, -1.86, m.oakFloor, { uvScale: 0.52 });
-  // Tarima de roble claro: Dormitorio 4 (x = 6.20..8.975, z = -0.25..-4.91)
-  addBoundsBox(g, HOUSE.xLivingRight + 0.12, xMax, y0 - 0.04, y0, -4.91, 0.0, m.oakFloor, { uvScale: 0.52 });
-  // Porcelánico baño piedra cálida: Baño 3 (x = 6.20..8.975, z = -4.91..-6.95)
-  addBoundsBox(g, HOUSE.xLivingRight + 0.12, xMax, y0 - 0.04, y0, HOUSE.zCoreRear - 0.08, -4.91, m.bathTile, { uvScale: 0.85 });
-  // Porcelánico cálido arena: Cocina (3.56 x 5.03 m, fiel a cocina_idea.jpg)
-  addBoundsBox(g, xMin, HOUSE.xKitchenRight + 0.12, y0 - 0.04, y0, HOUSE.zWingRear - 0.12, HOUSE.zCoreRear - 0.06, m.kitchenFloor, { uvScale: 0.82 });
+  // === 1. SUELOS CON ACABADO REAL POR ESTANCIA (límites exactos sin ningún solape) ===
+  // Tarima de roble claro: Vestíbulo + frente Salón (z = -1.86..0.0, x = 0.125..6.20)
+  addBoundsBox(g, xMin, 6.20, y0 - 0.04, y0, -1.86, 0.0, m.oakFloor, { uvScale: 0.52 });
+  // Tarima de roble claro: Zona de paso + Estar-Comedor (este de escalera, z = -6.91..-1.86, x = 1.03..6.20)
+  addBoundsBox(g, HOUSE.xStairRight + 0.005, 6.20, y0 - 0.04, y0, -6.91, -1.86, m.oakFloor, { uvScale: 0.52 });
+  // Tarima de roble claro: Dormitorio 4 (x = 6.20..8.975, z = -4.91..0.0)
+  addBoundsBox(g, 6.20, xMax, y0 - 0.04, y0, -4.91, 0.0, m.oakFloor, { uvScale: 0.52 });
+  // Porcelánico baño piedra cálida: Baño 3 (x = 6.20..8.975, z = -6.95..-4.91)
+  addBoundsBox(g, 6.20, xMax, y0 - 0.04, y0, -6.95, -4.91, m.bathTile, { uvScale: 0.85 });
+  // Porcelánico cálido arena: Cocina (3.56 x 5.03 m, z = -12.06..-6.91, x = 0.125..3.76)
+  addBoundsBox(g, xMin, 3.76, y0 - 0.04, y0, -12.06, -6.91, m.kitchenFloor, { uvScale: 0.82 });
 
-  // === 2. MEDIANERAS LATERALES (Oeste y Este) ===
-  // Medianera oeste interior continua (incluye caja escalera sin rendijas entre plantas)
-  addBoundsBox(g, 0.0, xMin, HOUSE.ySotano, HOUSE.yP1 + HOUSE.hP1, HOUSE.zWingRearExt, 0.0, m.plasterWall, { uvScale: 0.45 });
-  // Medianera este interior (Dormitorio 4 y Baño 3)
-  addBoundsBox(g, xMax, HOUSE.width, y0, yCeil, HOUSE.zCoreRearExt, 0.0, m.plasterWall, { uvScale: 0.45 });
-  // Pilares de fachada piedra travertino en medianeras (enmarcan la terraza sobreelevada, urbanizacion_1.jpg)
-  addBoundsBox(g, -0.02, 0.30, y0, HOUSE.yP1, -0.05, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, HOUSE.width - 0.30, HOUSE.width + 0.02, y0, HOUSE.yP1, -0.05, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  // === 2. MEDIANERAS LATERALES (Oeste y Este — sin capas solapadas) ===
+  // Medianera oeste interior continua (Sótano + Escalera + PB + P1 interior, z = -12.10..0.0)
+  addBoundsBox(g, 0.015, xMin, HOUSE.ySotano, HOUSE.yP1 + HOUSE.hP1, -12.10, 0.0, m.plasterWall, { uvScale: 0.45 });
+  // Medianera este interior PB (Dormitorio 4 y Baño 3)
+  addBoundsBox(g, xMax, HOUSE.width - 0.015, y0, yCeil, HOUSE.zCoreRearExt, 0.0, m.plasterWall, { uvScale: 0.45 });
+  // Pilares de fachada piedra travertino en medianeras (delante de fachada z = 0.0..0.64 sin solapar con fachada)
+  addBoundsBox(g, 0.015, 0.25, y0, HOUSE.yP1 - 0.30, 0.005, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, HOUSE.width - 0.25, HOUSE.width - 0.015, y0, HOUSE.yP1 - 0.30, 0.005, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
 
   // === 3. FACHADA PRINCIPAL PLANTA BAJA (z = 0.00 exterior / -0.25 interior) ===
   // Hoja exterior en pizarra oscura antracita (retranqueada bajo el voladizo de piedra, urbanizacion_1.jpg)
@@ -511,10 +505,10 @@ function buildPlantaBaja(parent, m) {
     g.add(spot);
   }
 
-  // Revestimiento cerámico paredes Baño 3
-  addBoundsBox(g, 6.28, 6.295, y0, y0 + 2.35, -6.85, -4.98, m.bathTile, { uvScale: 0.9, castShadow: false });
-  addBoundsBox(g, 8.955, 8.97, y0, y0 + 2.35, -6.85, -4.98, m.bathAccent, { uvScale: 0.9, castShadow: false });
-  addBoundsBox(g, 6.28, 8.97, y0, y0 + 2.35, -4.985, -4.97, m.bathTile, { uvScale: 0.9, castShadow: false });
+  // Revestimiento cerámico paredes Baño 3 (separado 8 mm del tabique para cero Z-fighting)
+  addBoundsBox(g, 6.283, 6.298, y0 + 0.004, y0 + 2.34, -6.85, -4.985, m.bathTile, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 8.952, 8.967, y0 + 0.004, y0 + 2.34, -6.85, -4.985, m.bathAccent, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 6.298, 8.952, y0 + 0.004, y0 + 2.34, -4.985, -4.97, m.bathTile, { uvScale: 0.9, castShadow: false });
 
   parent.add(g);
 }
@@ -532,44 +526,43 @@ function buildPlantaPrimeraYCubierta(parent, m) {
   const xMin = HOUSE.xMin;         // 0.125
   const xMax = HOUSE.xMax;         // 8.975
 
-  // === 1. FORJADOS Y SUELOS PLANTA PRIMERA ===
+  // === 1. FORJADOS Y SUELOS PLANTA PRIMERA (partición exacta sin solapes) ===
   // Terraza delantera P1 (S.20.82 m², vuelo hasta z = +0.64 m)
-  // Forjado estructural travertino bajo la terraza (forma el techo del porche delantero de PB!)
-  addBoundsBox(g, 0.0, HOUSE.width, y0 - 0.30, y0 - 0.03, HOUSE.zP1FrontLeft, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 3.55, HOUSE.width, y0 - 0.30, y0 - 0.03, HOUSE.zP1FrontRight, HOUSE.zP1FrontLeft, m.facadeStone, { uvScale: 0.42 });
-  // Pavimento porcelánico exterior en terraza P1 (en L: 1.95 m izq, 2.75 m der)
-  addBoundsBox(g, 0.25, 8.85, y0 - 0.03, y0, HOUSE.zP1FrontLeft, HOUSE.zP1Overhang - 0.18, m.outdoorTile, { uvScale: 0.85 });
-  addBoundsBox(g, 3.58, 8.85, y0 - 0.03, y0, HOUSE.zP1FrontRight, HOUSE.zP1FrontLeft, m.outdoorTile, { uvScale: 0.85 });
+  addBoundsBox(g, 0.015, HOUSE.width - 0.015, y0 - 0.30, y0 - 0.04, HOUSE.zP1FrontLeft, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, 3.55, HOUSE.width - 0.015, y0 - 0.30, y0 - 0.04, HOUSE.zP1FrontRight, HOUSE.zP1FrontLeft, m.facadeStone, { uvScale: 0.42 });
+  // Pavimento porcelánico exterior en terraza P1 (en L sin solape con petos laterales)
+  addBoundsBox(g, 0.13, 8.97, y0 - 0.04, y0, HOUSE.zP1FrontLeft, HOUSE.zP1Overhang - 0.22, m.outdoorTile, { uvScale: 0.85 });
+  addBoundsBox(g, 3.55, 8.97, y0 - 0.04, y0, HOUSE.zP1FrontRight, HOUSE.zP1FrontLeft, m.outdoorTile, { uvScale: 0.85 });
 
-  // Suelos interiores P1:
-  // Roble claro en Vestidor + Dormitorio 1 + Pasillo + Dormitorio 3 + Dormitorio 2
-  // (Hueco escalera x = 0.125..1.025, z = -1.81..-6.86 libre!)
-  addBoundsBox(g, HOUSE.xStairRight + 0.08, xMax, y0 - 0.04, y0, -6.96, -3.59, m.oakFloor, { uvScale: 0.52 });
-  addBoundsBox(g, HOUSE.xP1Dorm1Left - 0.06, xMax, y0 - 0.04, y0, -3.59, HOUSE.zP1FrontRight, m.oakFloor, { uvScale: 0.52 });
-  addBoundsBox(g, HOUSE.xP1Bath2Right, xMax, y0 - 0.04, y0, HOUSE.zP1RearRight, -6.96, m.oakFloor, { uvScale: 0.52 });
-  addBoundsBox(g, xMin, HOUSE.xP1Dorm2Right + 0.10, y0 - 0.04, y0, HOUSE.zWingRear, -6.86, m.oakFloor, { uvScale: 0.52 });
+  // Suelos interiores P1 estrictamente disjuntos:
+  // 1) Vestidor + Dormitorio 1 (norte de Baño 1) + Pasillo (z = -6.91..-3.64, x = 1.08..8.975)
+  addBoundsBox(g, 1.08, xMax, y0 - 0.04, y0, -6.91, -3.64, m.oakFloor, { uvScale: 0.52 });
+  // 2) Zona delantera Dormitorio 1 (z = -3.64..-2.48, x = 3.55..8.975)
+  addBoundsBox(g, 3.55, xMax, y0 - 0.04, y0, -3.64, -2.48, m.oakFloor, { uvScale: 0.52 });
+  // 3) Dormitorio 3 norte (z = -8.62..-6.91, x = 5.275..8.975)
+  addBoundsBox(g, 5.275, xMax, y0 - 0.04, y0, -8.62, -6.91, m.oakFloor, { uvScale: 0.52 });
+  // 4) Dormitorio 2 sobre cocina (z = -12.06..-6.91, x = 0.125..2.76)
+  addBoundsBox(g, xMin, 2.76, y0 - 0.04, y0, -12.06, -6.91, m.oakFloor, { uvScale: 0.52 });
+  // 5) Baño 1 porcelánico (z = -3.64..-1.68, x = 1.08..3.55)
+  addBoundsBox(g, 1.08, 3.55, y0 - 0.04, y0, -3.64, -1.68, m.bathTile, { uvScale: 0.85 });
+  // 6) Baño 2 porcelánico (z = -8.62..-6.91, x = 2.76..5.275)
+  addBoundsBox(g, 2.76, 5.275, y0 - 0.04, y0, -8.62, -6.91, m.bathTile, { uvScale: 0.85 });
 
-  // Porcelánico baños: Baño 1 (2.36x1.78 m) y Baño 2 (2.40x1.60 m)
-  addBoundsBox(g, HOUSE.xStairRight + 0.08, HOUSE.xP1Bath1Right + 0.06, y0 - 0.04, y0, -3.65, HOUSE.zP1FrontLeft, m.bathTile, { uvScale: 0.85 });
-  addBoundsBox(g, HOUSE.xP1Bath2Left, HOUSE.xP1Bath2Right, y0 - 0.04, y0, HOUSE.zP1RearRight, -6.90, m.bathTile, { uvScale: 0.85 });
+  // Forjado en vuelo trasero sobre Porche Cubierto
+  addBoundsBox(g, 2.88, HOUSE.width - 0.015, y0 - 0.30, y0 - 0.045, HOUSE.zPorchCoverEnd, HOUSE.zCoreRearExt, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, HOUSE.xKitchenWallExt, xMax, HOUSE.yP0 + HOUSE.hP0Porch, y0 - 0.305, HOUSE.zPorchCoverEnd + 0.05, HOUSE.zCoreRearExt, m.plasterCeiling);
+  addBoundsBox(g, 2.88, HOUSE.xKitchenWallExt, y0 - 0.30, y0 - 0.045, HOUSE.zWingRearExt, HOUSE.zP1RearRightExt, m.facadeStone, { uvScale: 0.42 });
 
-  // Forjado en vuelo trasero sobre Porche Cubierto (cubre Baño 2 + Dormitorio 3 + voladizo no transitable 0.60 m)
-  addBoundsBox(g, HOUSE.xP1Dorm2Right + 0.12, HOUSE.width, y0 - 0.30, y0 - 0.04, HOUSE.zPorchCoverEnd, HOUSE.zCoreRearExt, m.facadeStone, { uvScale: 0.42 });
-  // Falso techo liso bajo el porche cubierto (H: 2.45 m -> y = 3.38)
-  addBoundsBox(g, HOUSE.xKitchenWallExt, xMax, HOUSE.yP0 + HOUSE.hP0Porch, y0 - 0.30, HOUSE.zPorchCoverEnd + 0.05, HOUSE.zCoreRearExt, m.plasterCeiling);
-  // Voladizo no transitable lateral de Dormitorio 2 (este, x = 2.82..3.93, z = -8.81..-12.25)
-  addBoundsBox(g, HOUSE.xP1Dorm2Right + 0.12, HOUSE.xKitchenWallExt, y0 - 0.30, y0 - 0.04, HOUSE.zWingRearExt, HOUSE.zP1RearRightExt, m.facadeStone, { uvScale: 0.42 });
-
-  // === 2. MEDIANERAS Y FACHADA DELANTERA P1 (urbanizacion_1/2.jpg) ===
-  // Medianera oeste y este
-  addBoundsBox(g, 0.0, xMin, y0, yRoof, HOUSE.zWingRearExt, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, xMin - 0.01, xMin + 0.005, y0, yCeil, HOUSE.zWingRear, HOUSE.zP1FrontLeft, m.plasterWall, { castShadow: false });
-  addBoundsBox(g, xMax, HOUSE.width, y0, yRoof, HOUSE.zP1RearRightExt, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, xMax - 0.005, xMax + 0.01, y0, yCeil, HOUSE.zP1RearRight, HOUSE.zP1FrontRight, m.plasterWall, { castShadow: false });
+  // === 2. MEDIANERAS Y FACHADA DELANTERA P1 (capas estrictamente separadas sin solapes) ===
+  // Medianera oeste exterior solo en terraza delantera (z = 0.005..0.64) — el tramo interior ya lo cubre buildPlantaBaja
+  addBoundsBox(g, 0.015, xMin, y0, yRoof - 0.01, 0.005, HOUSE.zP1Overhang - 0.28, m.facadeStone, { uvScale: 0.42 });
+  // Medianera este: exterior en piedra en zona terraza (z = -2.36..0.36) e interior en yeso (z = -8.62..-2.36)
+  addBoundsBox(g, xMax, HOUSE.width - 0.015, y0, yRoof - 0.01, HOUSE.zP1FrontRight, HOUSE.zP1Overhang - 0.28, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, xMax, HOUSE.width - 0.015, y0, yCeil, HOUSE.zP1RearRightExt, HOUSE.zP1FrontRight, m.plasterWall, { uvScale: 0.45 });
 
   // Peto de fachada delantera P1 + barandilla de cristal ahumado oscuro (urbanizacion_1.jpg)
-  addBoundsBox(g, 0.0, HOUSE.width, y0, y0 + 0.42, HOUSE.zP1Overhang - 0.22, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 0.16, HOUSE.width - 0.16, y0 + 0.42, y0 + 1.06, HOUSE.zP1Overhang - 0.12, HOUSE.zP1Overhang - 0.08, m.glassSmoked);
+  addBoundsBox(g, 0.015, HOUSE.width - 0.015, y0, y0 + 0.42, HOUSE.zP1Overhang - 0.22, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, 0.16, HOUSE.width - 0.16, y0 + 0.425, y0 + 1.06, HOUSE.zP1Overhang - 0.12, HOUSE.zP1Overhang - 0.08, m.glassSmoked);
   addBoundsBox(g, 0.16, HOUSE.width - 0.16, y0 + 1.06, y0 + 1.10, HOUSE.zP1Overhang - 0.14, HOUSE.zP1Overhang - 0.06, m.aluminumBlack);
 
   // Fachada delantera izquierda P1 (Escalera + Baño 1, z = -1.56 exterior / -1.81 interior)
@@ -798,36 +791,33 @@ function buildPlantaPrimeraYCubierta(parent, m) {
     frontFace: '-z', doorCount: 2, bodyMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
   });
 
-  // Revestimiento cerámico en paredes de Baño 1 y Baño 2
-  addBoundsBox(g, 1.13, 1.145, y0, y0 + 2.35, -3.58, -1.82, m.bathAccent, { uvScale: 0.9, castShadow: false });
-  addBoundsBox(g, 1.13, 3.48, y0, y0 + 2.35, -3.585, -3.57, m.bathTile, { uvScale: 0.9, castShadow: false });
-  addBoundsBox(g, 5.205, 5.22, y0, y0 + 2.35, -8.55, -6.97, m.bathAccent, { uvScale: 0.9, castShadow: false });
-  addBoundsBox(g, 2.83, 2.845, y0, y0 + 2.35, -8.55, -6.97, m.bathTile, { uvScale: 0.9, castShadow: false });
+  // Revestimiento cerámico en paredes de Baño 1 y Baño 2 (separado 8 mm de tabiques)
+  addBoundsBox(g, 1.132, 1.147, y0 + 0.004, y0 + 2.34, -3.575, -1.825, m.bathAccent, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 1.147, 3.48, y0 + 0.004, y0 + 2.34, -3.588, -3.573, m.bathTile, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 5.203, 5.218, y0 + 0.004, y0 + 2.34, -8.545, -6.975, m.bathAccent, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 2.833, 2.848, y0 + 0.004, y0 + 2.34, -8.545, -6.975, m.bathTile, { uvScale: 0.9, castShadow: false });
 
   // === 5. TECHOS P1, FALSOS TECHOS Y CUBIERTA PLANA CON GRAVA (urbanizacion_2/3.jpg) ===
-  // Forjado de cubierta sobre cuerpo principal + porche delantero (retranqueado 0.04 m tras viga travertino)
-  addBoundsBox(g, 0.02, HOUSE.width - 0.02, yCeil, yRoof - 0.02, HOUSE.zP1RearRightExt + 0.02, HOUSE.zP1Overhang - 0.28, m.plasterCeiling);
-  // Cubierta sobre ala Dormitorio 2
+  addBoundsBox(g, 0.02, HOUSE.width - 0.02, yCeil, yRoof - 0.02, HOUSE.zP1RearRightExt + 0.02, HOUSE.zP1Overhang - 0.285, m.plasterCeiling);
   addBoundsBox(g, 0.02, 2.93, yCeil, yRoof - 0.02, HOUSE.zWingRearExt + 0.02, HOUSE.zP1RearRightExt + 0.02, m.plasterCeiling);
 
   // Viga de coronación de fachada delantera en piedra travertino (marco arquitectónico continuo urbanizacion_1.jpg)
-  addBoundsBox(g, 0.0, HOUSE.width, yCeil - 0.08, HOUSE.yParapetTop, HOUSE.zP1Overhang - 0.28, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, 0.015, HOUSE.width - 0.015, yCeil - 0.08, HOUSE.yParapetTop, HOUSE.zP1Overhang - 0.28, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
 
-  // Falsos techos P1: Pasillo (2.35 m), Baño 1 (2.35 m), Baño 2 (2.35 m), Vestidor (2.30 m)
-  addBoundsBox(g, 1.05, 4.72, y0 + HOUSE.hP1Bath, yCeil, -6.90, -5.82, m.plasterCeiling);
-  addBoundsBox(g, 1.12, 3.50, y0 + HOUSE.hP1Bath, yCeil, -3.60, -1.80, m.plasterCeiling);
-  addBoundsBox(g, 1.12, 3.50, y0 + HOUSE.hP1Dressing, yCeil, -5.78, -3.68, m.plasterCeiling);
-  addBoundsBox(g, 2.82, 5.23, y0 + HOUSE.hP1Bath, yCeil, HOUSE.zP1RearRight, -6.92, m.plasterCeiling);
+  // Falsos techos P1 (rematan 2 cm por debajo de yCeil para cero solape)
+  addBoundsBox(g, 1.05, 4.72, y0 + HOUSE.hP1Bath, yCeil - 0.02, -6.90, -5.82, m.plasterCeiling);
+  addBoundsBox(g, 1.13, 3.49, y0 + HOUSE.hP1Bath, yCeil - 0.02, -3.59, -1.81, m.plasterCeiling);
+  addBoundsBox(g, 1.13, 3.49, y0 + HOUSE.hP1Dressing, yCeil - 0.02, -5.78, -3.69, m.plasterCeiling);
+  addBoundsBox(g, 2.83, 5.22, y0 + HOUSE.hP1Bath, yCeil - 0.02, HOUSE.zP1RearRight + 0.01, -6.92, m.plasterCeiling);
 
-  // Grava de cubierta plana y petos perimetrales de piedra (urbanizacion_2.jpg)
-  addBoundsBox(g, 0.25, HOUSE.width - 0.25, yRoof, yRoof + 0.06, HOUSE.zP1RearRightExt + 0.25, HOUSE.zP1Overhang - 0.28, m.gravel, { uvScale: 0.9, castShadow: false });
-  addBoundsBox(g, 0.25, 2.75, yRoof, yRoof + 0.06, HOUSE.zWingRearExt + 0.25, HOUSE.zP1RearRightExt + 0.25, m.gravel, { uvScale: 0.9, castShadow: false });
-  // Petos laterales y traseros de cubierta
-  addBoundsBox(g, 0.0, 0.25, yRoof, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, HOUSE.width - 0.25, HOUSE.width, yRoof, HOUSE.yParapetTop, HOUSE.zP1RearRightExt, HOUSE.zP1Overhang, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 2.75, HOUSE.width, yRoof, HOUSE.yParapetTop, HOUSE.zP1RearRightExt, HOUSE.zP1RearRightExt + 0.25, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 0.0, 2.95, yRoof, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zWingRearExt + 0.25, m.facadeStone, { uvScale: 0.42 });
-  addBoundsBox(g, 2.72, 2.95, yRoof, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zP1RearRightExt + 0.25, m.facadeStone, { uvScale: 0.42 });
+  // Grava de cubierta plana y petos perimetrales de piedra sin esquinas solapadas
+  addBoundsBox(g, 0.26, HOUSE.width - 0.26, yRoof, yRoof + 0.05, HOUSE.zP1RearRightExt + 0.26, HOUSE.zP1Overhang - 0.29, m.gravel, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 0.26, 2.71, yRoof, yRoof + 0.05, HOUSE.zWingRearExt + 0.26, HOUSE.zP1RearRightExt + 0.26, m.gravel, { uvScale: 0.9, castShadow: false });
+  addBoundsBox(g, 0.015, 0.25, yRoof, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zP1Overhang - 0.285, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, HOUSE.width - 0.25, HOUSE.width - 0.015, yRoof, HOUSE.yParapetTop, HOUSE.zP1RearRightExt, HOUSE.zP1Overhang - 0.285, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, 2.95, HOUSE.width - 0.255, yRoof, HOUSE.yParapetTop, HOUSE.zP1RearRightExt, HOUSE.zP1RearRightExt + 0.25, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, 0.255, 2.715, yRoof, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zWingRearExt + 0.25, m.facadeStone, { uvScale: 0.42 });
+  addBoundsBox(g, 2.72, 2.945, yRoof, HOUSE.yParapetTop, HOUSE.zWingRearExt, HOUSE.zP1RearRightExt + 0.25, m.facadeStone, { uvScale: 0.42 });
   // Shunt / chimenea arquitectónica en cubierta (urbanizacion_2/3.jpg)
   addBox(g, 0.65, 0.72, 0.45, 2.25, yRoof + 0.36, -6.5, m.facadeStone, { uvScale: 0.5 });
 

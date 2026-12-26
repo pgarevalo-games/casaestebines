@@ -11,7 +11,7 @@ Gemelo digital arquitectónico 100% estático (HTML5, CSS3, ES Modules y **Three
   - **Exterior y urbanización (`assets/urbanizacion_1/2/3.jpg`):** Fachada en piedra travertino y pizarra antracita, barandillas de vidrio ahumado, viviendas colindantes, jardín delantero con rampa al 4% y patio trasero de 75,42 m².
 - **Escala humana real:** Cámara fija a **1,70 m** sobre cada planta y peldaño, FOV arquitectónico adaptativo (`62°–70°`) y recorrido fluido por las escaleras entre las 3 plantas.
 - **Renderizado PBR optimizado para móvil:** `ACESFilmicToneMapping`, sombras suaves `PCFSoftShadowMap`, mapa de entorno HDR procedural (`PMREMGenerator`), `devicePixelRatio` limitado a `2` e iluminación interior adaptativa por planta.
-- **Navegación táctil natural:** Arrastrar con un dedo para mirar alrededor con inercia suave y tocar los anillos discretos del suelo para avanzar sin mareos.
+- **Navegación fluida libre:** En escritorio camina por toda la vivienda y sube/baja escaleras con las **flechas del teclado (`↑ ↓ ← →`)** o `WASD` (arrastra con el ratón para mirar); en móvil utiliza el **joystick virtual minimalista** (pulgar izquierdo) para desplazarte mientras arrastras la pantalla para mirar en 360° simultáneamente.
 
 ## Estructura del proyecto
 
@@ -39,8 +39,9 @@ Gemelo digital arquitectónico 100% estático (HTML5, CSS3, ES Modules y **Three
     ├── furniture-p0.js      # Interiorismo Planta Baja y Porche
     ├── furniture-p1.js      # Interiorismo Planta Primera (padres, 4 años, bebé 1 año)
     ├── furniture-sotano.js  # Equipamiento Garaje, Aerotermia y Trastero
-    ├── waypoints.js         # Puntos de teletransporte, trayectorias de escaleras y menú
-    ├── navigation.js        # Touch-look con inercia y teletransporte Matterport
+    ├── collision.js         # Superficies transitables, escaleras continuas y colisiones suaves
+    ├── waypoints.js         # Puntos de acceso rápido del menú y selector de plantas
+    ├── navigation.js        # Movimiento libre con flechas/WASD y giro 360° con inercia
     └── ui.js                # Controles flotantes y selector de plantas/estancias
 ```
 
