@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#141619" />
+  <title>Vivienda Nº 6 · Visita Virtual 3D</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181b20'/%3E%3Cpath d='M7 22V13l9-6 9 6v9H7z' fill='none' stroke='%23d9c5a9' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Lienzo 3D a pantalla completa -->
+  <div id="viewport" aria-label="Recorrido virtual interactivo en 3D"></div>
+
+  <!-- Cortinilla sutil para saltos directos entre plantas -->
+  <div id="fade-overlay" aria-hidden="true"></div>
+
+  <!-- Pantalla inicial limpia con progreso real -->
+  <div id="loader" role="dialog" aria-modal="true" aria-label="Cargando visita virtual">
+    <div class="loader-card">
+      <div class="loader-eyebrow">Villas del Prado de la Lana · Gemelo Digital</div>
+      <h1 class="loader-title">Vivienda Nº 6</h1>
+      <p class="loader-subtitle">Visita virtual arquitectónica · 3 plantas y exteriores</p>
+
+      <div class="loader-progress-wrap" aria-live="polite">
+        <div class="loader-progress-track">
+          <div id="loader-bar" class="loader-progress-bar"></div>
+        </div>
+        <div class="loader-meta">
+          <span id="loader-status">Preparando entorno 3D…</span>
+          <span id="loader-percent">0%</span>
+        </div>
+      </div>
+
+      <button id="enter-btn" class="enter-btn" type="button" disabled>
+        Entrar a la visita
+      </button>
+
+      <p class="loader-hint">Arrastra con un dedo para mirar · Toca los círculos del suelo para avanzar</p>
+    </div>
+  </div>
+
+  <!-- Interfaz flotante minimalista (glassmorphism) -->
+  <div id="hud">
+    <!-- Arriba izquierda: Estancia actual y menú desplegable compacto -->
+    <div class="room-nav">
+      <button
+        id="room-toggle"
+        class="glass-pill room-toggle"
+        type="button"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <span class="room-toggle-text">
+          <span id="room-floor-label" class="room-floor-label">Exterior</span>
+          <span id="room-current-label" class="room-current-label">Fachada y Urbanización</span>
+        </span>
+        <svg class="chevron-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <nav id="room-menu" class="glass-panel room-menu" aria-label="Navegación por habitaciones"></nav>
+    </div>
+
+    <!-- Arriba derecha: Pantalla completa discreta -->
+    <button
+      id="fullscreen-btn"
+      class="glass-icon-btn"
+      type="button"
+      title="Pantalla completa"
+      aria-label="Activar o salir de pantalla completa"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- Abajo centro: Selector discreto de plantas -->
+    <div class="glass-pill floor-selector" role="tablist" aria-label="Selector de plantas">
+      <button class="floor-btn active" type="button" data-floor="EXT" title="Exterior y Urbanización">Ext</button>
+      <button class="floor-btn" type="button" data-floor="P-1" title="Planta Sótano">P-1</button>
+      <button class="floor-btn" type="button" data-floor="P0" title="Planta Baja">P0</button>
+      <button class="floor-btn" type="button" data-floor="P1" title="Planta Primera">P1</button>
+    </div>
+
+    <!-- Indicación táctil discreta al iniciar (desaparece al tocar) -->
+    <div id="touch-hint" class="touch-hint" aria-hidden="true">
+      Arrastra para mirar · Toca los círculos del suelo para moverte
+    </div>
+
+    <!-- Etiqueta limpia al pasar el ratón por un hotspot en escritorio -->
+    <div id="hotspot-tooltip" class="hotspot-tooltip" aria-hidden="true"></div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

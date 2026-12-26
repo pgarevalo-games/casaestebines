@@ -1,0 +1,485 @@
+/* ==========================================================================
+   styles.css — Interfaz arquitectónica minimalista (Mobile-First + Glassmorphism)
+   Sin estética de videojuego: tipografía limpia, transparencias sutiles y safe-areas iOS.
+   ========================================================================== */
+
+:root {
+  --bg-dark: #141619;
+  --glass-bg: rgba(20, 22, 26, 0.56);
+  --glass-bg-strong: rgba(18, 20, 24, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.92);
+  --text-primary: #f6f4f0;
+  --text-muted: rgba(246, 244, 240, 0.68);
+  --accent-warm: #d9c5a9;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  touch-action: none;
+  user-select: none;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: grab;
+}
+
+#viewport canvas:active {
+  cursor: grabbing;
+}
+
+/* Transición sutil al saltar entre plantas */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: #111316;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  z-index: 30;
+}
+
+#fade-overlay.active {
+  opacity: 0.72;
+}
+
+/* ==========================================================================
+   PANTALLA DE CARGA INICIAL
+   ========================================================================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 35%, rgba(28, 32, 38, 0.78), rgba(14, 16, 19, 0.94));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: opacity 480ms cubic-bezier(0.22, 1, 0.36, 1), visibility 480ms ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 34px 28px 28px;
+  border-radius: 22px;
+  background: rgba(26, 29, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.loader-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.loader-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.loader-subtitle {
+  margin: 8px 0 28px;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.loader-progress-wrap {
+  margin-bottom: 24px;
+}
+
+.loader-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.loader-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #cbb596, #f4eee6);
+  border-radius: 99px;
+  transition: width 180ms ease-out;
+}
+
+.loader-meta {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.enter-btn {
+  width: 100%;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: not-allowed;
+  transition: all 240ms ease;
+}
+
+.enter-btn.ready {
+  background: #f5f1ea;
+  color: #16181b;
+  border-color: transparent;
+  cursor: pointer;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.28);
+}
+
+.enter-btn.ready:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.enter-btn.ready:active {
+  transform: scale(0.985);
+}
+
+.loader-hint {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(246, 244, 240, 0.5);
+}
+
+/* ==========================================================================
+   HUD MINIMALISTA FLOTANTE (GLASSMORPHISM)
+   ========================================================================== */
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+#hud.visible {
+  opacity: 1;
+}
+
+.glass-pill,
+.glass-panel,
+.glass-icon-btn {
+  pointer-events: auto;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  color: var(--text-primary);
+}
+
+/* Navegación por habitaciones (arriba izquierda) */
+.room-nav {
+  position: absolute;
+  top: calc(14px + var(--safe-top));
+  left: calc(14px + var(--safe-left));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: calc(100vw - 88px);
+}
+
+.room-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px 9px 16px;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 180ms ease;
+}
+
+.room-toggle:hover {
+  background: var(--glass-bg-strong);
+}
+
+.room-toggle-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.room-floor-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  line-height: 1.2;
+}
+
+.room-current-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 210px;
+}
+
+.chevron-icon {
+  width: 17px;
+  height: 17px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.room-toggle[aria-expanded="true"] .chevron-icon {
+  transform: rotate(180deg);
+}
+
+.room-menu {
+  margin-top: 8px;
+  width: 256px;
+  max-width: calc(100vw - 32px);
+  max-height: min(62vh, 460px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 18px;
+  padding: 10px;
+  background: var(--glass-bg-strong);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.room-menu.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.room-group {
+  margin-bottom: 10px;
+}
+
+.room-group:last-child {
+  margin-bottom: 0;
+}
+
+.room-group-title {
+  padding: 4px 10px 5px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+}
+
+.room-item {
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+
+.room-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.room-item.active {
+  background: rgba(245, 241, 234, 0.92);
+  color: #16181b;
+  font-weight: 500;
+}
+
+/* Botón discreto de pantalla completa (arriba derecha) */
+.glass-icon-btn {
+  position: absolute;
+  top: calc(14px + var(--safe-top));
+  right: calc(14px + var(--safe-right));
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 180ms ease, transform 150ms ease;
+}
+
+.glass-icon-btn:hover {
+  background: var(--glass-bg-strong);
+}
+
+.glass-icon-btn:active {
+  transform: scale(0.95);
+}
+
+.glass-icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Selector flotante de plantas (abajo centro, alcance ergonómico de pulgar en móvil) */
+.floor-selector {
+  position: absolute;
+  bottom: calc(18px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+}
+
+.floor-btn {
+  min-width: 52px;
+  height: 36px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(246, 244, 240, 0.8);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 120ms ease;
+}
+
+.floor-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.floor-btn.active {
+  background: var(--glass-highlight);
+  color: #15171a;
+  font-weight: 600;
+}
+
+/* Pista discreta inicial */
+.touch-hint {
+  position: absolute;
+  bottom: calc(74px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(18, 20, 24, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 12px;
+  color: rgba(246, 244, 240, 0.88);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+.touch-hint.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Tooltip sutil en escritorio al pasar por un punto de suelo */
+.hotspot-tooltip {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(16, 18, 22, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f6f4f0;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.hotspot-tooltip.visible {
+  opacity: 1;
+}
+
+/* Ajustes para pantallas muy pequeñas (iPhone SE / móviles compactos) */
+@media (max-width: 420px) {
+  .room-current-label {
+    max-width: 155px;
+    font-size: 13px;
+  }
+  .floor-btn {
+    min-width: 46px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+  .touch-hint {
+    font-size: 11px;
+    max-width: calc(100vw - 28px);
+    white-space: normal;
+    text-align: center;
+  }
+}
