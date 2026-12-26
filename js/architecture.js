@@ -21,8 +21,6 @@ import {
   addBoundsBox,
   addWallWithOpenings,
   addWindowUnit,
-  addInteriorDoor,
-  addGlassSlidingPartition,
   addBuiltInWardrobe,
 } from './geometry-helpers.js';
 
@@ -178,13 +176,7 @@ function buildSotano(parent, m) {
     ],
   });
 
-  // Hojas de puertas seccionales antracita (PG2-II cerrada con lamas, PG1-II cerrada elegante)
-  for (const [gx0, gx1] of [[1.25, 4.05], [4.48, 8.82]]) {
-    for (let p = 0; p < 4; p++) {
-      const py0 = y0 + p * 0.56;
-      addBoundsBox(g, gx0 + 0.02, gx1 - 0.02, py0 + 0.01, py0 + 0.54, HOUSE.zSotanoGarageRear - 0.03, HOUSE.zSotanoGarageRear + 0.03, m.aluminumBlack);
-    }
-  }
+  // Huecos de acceso del garaje PG2-II y PG1-II completamente abiertos (sin puertas)
 
   // División Garaje <-> Cuarto Aerotermia / Vestíbulo Independencia (z = -1.86)
   addWallWithOpenings(g, {
@@ -252,23 +244,7 @@ function buildSotano(parent, m) {
     ],
   });
 
-  // Marcos limpios de paso en Sótano (sin hojas para facilitar la orientación y recorrido)
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -0.62, width: 0.92, yFloor: y0, fixedCoord: 1.07,
-    dirSign: -1, frameMat: m.aluminumBlack,
-  });
-  addInteriorDoor(g, {
-    axis: 'x', hingeU: 7.35, width: 0.88, yFloor: y0, fixedCoord: HOUSE.zSotanoMid,
-    dirSign: -1, frameMat: m.aluminumBlack,
-  });
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -0.68, width: 0.84, yFloor: y0, fixedCoord: 6.22,
-    dirSign: -1, frameMat: m.aluminumBlack,
-  });
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -0.60, width: 0.82, yFloor: y0, fixedCoord: 7.50,
-    dirSign: -1, frameMat: m.aluminumBlack,
-  });
+  // Accesos interiores del Sótano completamente abiertos (sin puertas ni marcos)
 
   // Pilares estructurales de hormigón según plano
   for (const [px, pz] of [[4.25, -6.90], [3.50, -1.86]]) {
@@ -345,17 +321,7 @@ function buildPlantaBaja(parent, m) {
     fixedCoord: -0.055, thick: 0.11, mat: m.facadeStone, uvScale: 0.45, openings: frontOpeningsP0,
   });
 
-  // Carpinterías fachada principal P0
-  // Paso principal PE-II despejado con marco antracita
-  addInteriorDoor(g, {
-    axis: 'x', hingeU: 1.975, width: 0.93, height: 2.14, yFloor: y0, fixedCoord: -0.12,
-    dirSign: -1, frameMat: m.aluminumBlack,
-  });
-  // Ventanal corredero V1-II (2.47 m) — hoja derecha recogida para paso limpio Salón <-> Terraza
-  addWindowUnit(g, {
-    axis: 'x', u0: 3.085, u1: 5.555, y0, y1: y0 + 2.42, fixedCoord: -0.10,
-    mullions: 1, frameMat: m.aluminumBlack, glassMat: m.glassClear, slideOpenRatio: 0.5,
-  });
+  // Carpinterías fachada principal P0: accesos PE-II y V1-II completamente abiertos (sin puertas)
   // Ventana Dormitorio 4 V6-II (1.40 m)
   addWindowUnit(g, {
     axis: 'x', u0: 6.925, u1: 8.325, y0: y0 + 0.90, y1: y0 + 2.38, fixedCoord: -0.10,
@@ -376,11 +342,7 @@ function buildPlantaBaja(parent, m) {
     axis: 'x', u0: HOUSE.xKitchenWallExt, u1: xMax, y0, y1: yCeil,
     fixedCoord: -7.055, thick: 0.11, mat: m.darkSlate, uvScale: 0.5, openings: rearCoreOpenings,
   });
-  // Carpintería V4-II (abierta una hoja para salida fluida al Porche Cubierto) y V3-II baños
-  addWindowUnit(g, {
-    axis: 'x', u0: 4.02, u1: 6.12, y0, y1: y0 + 2.42, fixedCoord: -7.00,
-    mullions: 1, frameMat: m.aluminumBlack, glassMat: m.glassClear, slideOpenRatio: 0.5,
-  });
+  // Paso trasero V4-II Salón <-> Porche completamente abierto (sin puertas); ventanas V3-II Baño 3
   addWindowUnit(g, {
     axis: 'x', u0: 6.60, u1: 7.30, y0: y0 + 1.25, y1: y0 + 2.22, fixedCoord: -7.00,
     mullions: 0, frameMat: m.aluminumBlack, glassMat: m.glassFrosted,
@@ -430,11 +392,7 @@ function buildPlantaBaja(parent, m) {
     axis: 'z', u0: HOUSE.zWingRearExt, u1: HOUSE.zCoreRearExt, y0, y1: yCeil,
     fixedCoord: 3.875, thick: 0.13, mat: m.facadeStone, uvScale: 0.45, openings: kitchenEastOpenings,
   });
-  // Marco paso V5-II Cocina <-> Porche Cubierto (sin hoja para visibilidad limpia)
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -8.05, width: 0.85, height: 2.20, yFloor: y0, fixedCoord: 3.81,
-    dirSign: 1, frameMat: m.aluminumBlack,
-  });
+  // Paso V5-II Cocina <-> Porche Cubierto completamente abierto (sin puerta)
 
   // === 6. TABIQUERÍA INTERIOR PLANTA BAJA ===
   // Tabique Vestíbulo <-> Estar-Comedor (x = 2.48, longitud 2.51 m desde fachada interior)
@@ -454,15 +412,7 @@ function buildPlantaBaja(parent, m) {
       { start: -5.84, end: -5.04, yBottom: y0, yTop: y0 + 2.08 }, // Puerta corredera Baño 3
     ],
   });
-  // Marcos de paso en roble natural (sin hojas de puerta para identificar cada estancia al instante)
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -4.78, width: 0.82, yFloor: y0, fixedCoord: 6.20,
-    dirSign: 1, frameMat: m.oakFurniture,
-  });
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -5.84, width: 0.80, yFloor: y0, fixedCoord: 6.20,
-    dirSign: 1, frameMat: m.oakFurniture,
-  });
+  // Accesos a Dormitorio 4 y Baño 3 completamente abiertos (sin puertas)
 
   // Tabique separador Dormitorio 4 <-> Baño 3 (z = -4.91)
   addBoundsBox(g, 6.275, xMax, y0, yCeil, -4.97, -4.85, m.plasterWall);
@@ -472,12 +422,8 @@ function buildPlantaBaja(parent, m) {
     frontFace: '+z', doorCount: 3, bodyMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
   });
 
-  // Separación acristalada corredera Zona de Paso / Salón <-> Cocina (3.46 m, z = -6.91)
+  // Paso abierto Zona de Paso / Salón <-> Cocina (3.46 m libres, sin puertas correderas)
   addBoundsBox(g, xMin, HOUSE.xKitchenRight + 0.08, y0 + 2.45, yCeil, -6.98, -6.84, m.plasterWall);
-  addGlassSlidingPartition(g, {
-    x0: xMin + 0.02, x1: HOUSE.xKitchenRight, y0, y1: y0 + 2.45, z: -6.91,
-    frameMat: m.aluminumBlack, glassMat: m.glassClear, openGap: 1.75,
-  });
 
   // === 7. FALSOS TECHOS Y FOCOS EMPOTRADOS P0 ===
   // Techo salón y Dorm 4 (H = 2.70 m, libre sobre hueco escalera; remata a -0.05 bajo el pavimento P1 para evitar z-fighting)
@@ -606,14 +552,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
     axis: 'x', u0: 3.55, u1: xMax, y0, y1: yCeil, fixedCoord: -2.42, thick: 0.13,
     mat: m.darkSlate, uvScale: 0.5, openings: p1FrontRightOpenings,
   });
-  addWindowUnit(g, {
-    axis: 'x', u0: 4.10, u1: 5.50, y0, y1: y0 + 2.38, fixedCoord: -2.48,
-    mullions: 1, frameMat: m.aluminumBlack, glassMat: m.glassClear, slideOpenRatio: 0.5,
-  });
-  addWindowUnit(g, {
-    axis: 'x', u0: 6.55, u1: 7.95, y0, y1: y0 + 2.38, fixedCoord: -2.48,
-    mullions: 1, frameMat: m.aluminumBlack, glassMat: m.glassClear,
-  });
+  // Ambos accesos V2-II desde Dormitorio 1 Principal a Terraza P1 completamente abiertos (sin puertas)
 
   // === 3. FACHADA TRASERA P1 (Baño 2, Dormitorio 3 y ala Dormitorio 2, urbanizacion_3.jpg) ===
   // Tramo derecho (Baño 2 + Dormitorio 3, z = -8.56 interior / -8.81 exterior)
@@ -709,15 +648,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
       { start: -5.18, end: -4.22, yBottom: y0, yTop: y0 + 2.25 }, // Acceso Vestidor
     ],
   });
-  // Marcos de paso en roble claro en Planta Primera (sin hojas de puerta para ver claramente cada habitación)
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -3.48, width: 0.80, yFloor: y0, fixedCoord: 3.55,
-    dirSign: 1, frameMat: m.oakFurniture,
-  });
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -5.18, width: 0.96, height: 2.24, yFloor: y0, fixedCoord: 3.55,
-    dirSign: 1, frameMat: m.oakFurniture,
-  });
+  // Accesos a Baño 1 y Vestidor completamente abiertos (sin puertas)
 
   // Tabique norte del Vestidor + Entrada a Suite Principal (z = -5.80, x = 1.075..4.68)
   addWallWithOpenings(g, {
@@ -727,10 +658,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
       { start: 3.68, end: 4.54, yBottom: y0, yTop: y0 + 2.08 }, // Puerta entrada Dormitorio 1 Principal
     ],
   });
-  addInteriorDoor(g, {
-    axis: 'x', hingeU: 4.54, width: 0.86, yFloor: y0, fixedCoord: -5.80,
-    dirSign: -1, frameMat: m.oakFurniture,
-  });
+  // Acceso a Suite Principal completamente abierto (sin puerta)
 
   // Tabique separador Dormitorio 1 Principal <-> Dormitorio 3 Bebé (z = -5.26, x = 4.68..8.975)
   addBoundsBox(g, 4.65, xMax, y0, yCeil, -5.32, -5.20, m.plasterWall);
@@ -750,14 +678,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
       { start: 3.05, end: 3.85, yBottom: y0, yTop: y0 + 2.08 }, // Puerta Baño 2
     ],
   });
-  addInteriorDoor(g, {
-    axis: 'x', hingeU: 2.62, width: 0.84, yFloor: y0, fixedCoord: -6.91,
-    dirSign: -1, frameMat: m.oakFurniture,
-  });
-  addInteriorDoor(g, {
-    axis: 'x', hingeU: 3.05, width: 0.80, yFloor: y0, fixedCoord: -6.91,
-    dirSign: 1, frameMat: m.oakFurniture,
-  });
+  // Accesos a Dormitorio 2 (4 años) y Baño 2 completamente abiertos (sin puertas)
 
   // Puerta de entrada a Dormitorio 3 (bebé 1 año) desde el extremo este del Pasillo (x = 4.70, z = -5.92..-6.91)
   addWallWithOpenings(g, {
@@ -767,10 +688,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
       { start: -6.82, end: -5.98, yBottom: y0, yTop: y0 + 2.08 },
     ],
   });
-  addInteriorDoor(g, {
-    axis: 'z', hingeU: -6.82, width: 0.84, yFloor: y0, fixedCoord: 4.72,
-    dirSign: 1, frameMat: m.oakFurniture,
-  });
+  // Acceso a Dormitorio 3 (bebé 1 año) completamente abierto (sin puerta)
 
   // Tabique divisorio Dormitorio 2 <-> Baño 2 (x = 2.76, z = -8.56..-6.91)
   addBoundsBox(g, 2.70, 2.825, y0, yCeil, HOUSE.zP1RearRight, -6.91, m.plasterWall);

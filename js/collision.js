@@ -147,9 +147,9 @@ const COLLIDERS = {
     [0.00, 9.10, -21.10, -20.82], // Muro fondo patio trasero
     [0.00, 1.38, -21.00, -14.82], // Peto escalera salida 2 en patio
 
-    // Fachada principal P0 (z = -0.24..0.02) — deja puerta PE-II (1.04..1.98) y V1-II (4.30..5.56)
+    // Fachada principal P0 (z = -0.24..0.02) — pasos completos PE-II (1.04..1.98) y V1-II (3.08..5.56) abiertos
     [0.12, 1.04, -0.26, 0.02],
-    [1.98, 4.30, -0.26, 0.02],
+    [1.98, 3.08, -0.26, 0.02],
     [5.56, 9.00, -0.26, 0.02],
 
     // Vestíbulo: armario oeste + tabique separador salón
@@ -167,13 +167,12 @@ const COLLIDERS = {
     [6.20, 9.00, -4.98, -4.84],
     [7.36, 9.00, -4.86, -4.24],
 
-    // Fachada trasera Salón + Baño 3 (z = -7.12..-6.86) — deja salida Porche V4-II (5.04..6.12)
-    [3.68, 5.04, -7.12, -6.86],
+    // Fachada trasera Salón + Baño 3 (z = -7.12..-6.86) — salida Porche V4-II completa (4.02..6.12) abierta
+    [3.68, 4.02, -7.12, -6.86],
     [6.12, 9.00, -7.12, -6.86],
 
-    // Separación acristalada Salón <-> Cocina (z = -6.98..-6.84) — paso abierto central 1.03..2.78
+    // Paso Salón <-> Cocina completamente abierto (sin correderas, solo pilar oeste de escalera)
     [0.12, 1.03, -6.98, -6.84],
-    [2.78, 3.74, -6.98, -6.84],
 
     // Cocina: muros norte/este + muebles perimetrales + isla central
     [0.12, 3.94, -12.26, -11.98], // Muro norte cocina
@@ -191,12 +190,12 @@ const COLLIDERS = {
     [8.88, 9.20, -8.80, 0.65],
     [0.00, 9.10, 0.36, 0.66], // Barandilla terraza P1
 
-    // Fachada delantera P1 (izquierda z = -1.82..-1.54, retranqueo x=3.55, derecha z = -2.62..-2.34)
-    // Deja salida abierta V2-II izquierda a Terraza: x = 4.72..5.52
+    // Fachada delantera P1 — ambos pasos V2-II (4.10..5.50 y 6.55..7.95) completamente abiertos a Terraza
     [0.12, 3.66, -1.82, -1.54],
     [3.48, 3.68, -2.56, -1.54],
-    [3.55, 4.72, -2.62, -2.34],
-    [5.52, 9.00, -2.62, -2.34],
+    [3.55, 4.10, -2.62, -2.34],
+    [5.50, 6.55, -2.62, -2.34],
+    [7.95, 9.00, -2.62, -2.34],
 
     // Caja de escalera P1 (tabique este z = -5.84..-1.80; desembarco norte abierto en -6.86..-5.84)
     [1.01, 1.14, -5.84, -1.80],

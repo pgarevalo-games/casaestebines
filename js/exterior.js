@@ -202,16 +202,7 @@ function buildFrontYard(parent, m) {
   addBoundsBox(g, 2.005, HOUSE.width - 0.255, 0.865, 1.56, HOUSE.zStreetWall - 0.02, HOUSE.zStreetWall + 0.02, m.glassSmoked);
   addBoundsBox(g, 2.005, HOUSE.width - 0.255, 1.56, 1.60, HOUSE.zStreetWall - 0.04, HOUSE.zStreetWall + 0.04, m.aluminumBlack);
 
-  // Cancela peatonal abierta suavemente hacia dentro con marco perimetral fino y panel ahumado
-  const gatePivot = new THREE.Group();
-  gatePivot.position.set(0.28, 0.18, HOUSE.zStreetWall);
-  gatePivot.rotation.y = 1.25;
-  addBox(gatePivot, 1.38, 0.05, 0.045, 0.69, 1.38, 0, m.aluminumBlack);
-  addBox(gatePivot, 1.38, 0.05, 0.045, 0.69, 0.04, 0, m.aluminumBlack);
-  addBox(gatePivot, 0.05, 1.29, 0.045, 0.025, 0.71, 0, m.aluminumBlack);
-  addBox(gatePivot, 0.05, 1.29, 0.045, 1.355, 0.71, 0, m.aluminumBlack);
-  addBox(gatePivot, 1.28, 1.28, 0.018, 0.69, 0.71, 0, m.glassSmoked);
-  g.add(gatePivot);
+  // Paso peatonal desde la calle completamente abierto (sin cancela para libre acceso)
 
   // Muros divisorios laterales del jardín delantero (x = 0.015..0.21 y 8.89..9.085)
   for (const [x0, x1] of [[0.015, 0.21], [HOUSE.width - 0.21, HOUSE.width - 0.015]]) {
