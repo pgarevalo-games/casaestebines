@@ -196,63 +196,34 @@ export function addWindowUnit(parent, {
 }
 
 /**
- * Puerta interior lacada moderna abierta en un ángulo sutil (para poder transitar libremente).
+ * Hueco de paso arquitectónico sin hoja (solo jamba/tapajuntas fino) para visibilidad
+ * total y navegación libre hacia cada estancia.
  */
 export function addInteriorDoor(parent, {
   axis,         // 'x' si el muro corre en X, 'z' si corre en Z
-  hingeU,       // Coordenada de la bisagra en el eje del muro
+  hingeU,       // Coordenada de un extremo del hueco en el eje del muro
   width = 0.82,
   height = 2.08,
   yFloor,
   fixedCoord,
-  openAngle = 1.25, // Radianes de apertura (positiva o negativa según sentido del plano)
-  dirSign = 1,      // +1 si la hoja va hacia +U al estar cerrada, -1 hacia -U
+  dirSign = 1,      // +1 si el hueco va hacia +U, -1 hacia -U
   frameMat,
-  leafMat,
-  handleMat,
 }) {
-  const ft = 0.04;
-  const fd = 0.14;
+  const ft = 0.045;
+  const fd = 0.165; // Sobresale limpiamente sobre tabiques de 12-15 cm sin Z-fighting
   const uStart = dirSign > 0 ? hingeU : hingeU - width;
   const uEnd = dirSign > 0 ? hingeU + width : hingeU;
 
-  // Tapajuntas / premarco
+  // Tapajuntas / marco perimetral limpio (sin hoja de puerta obstruyendo el paso)
   if (axis === 'x') {
-    addBoundsBox(parent, uStart - ft, uStart, yFloor, yFloor + height + ft, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, frameMat);
-    addBoundsBox(parent, uEnd, uEnd + ft, yFloor, yFloor + height + ft, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, frameMat);
+    addBoundsBox(parent, uStart - ft, uStart, yFloor + 0.002, yFloor + height + ft, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, frameMat);
+    addBoundsBox(parent, uEnd, uEnd + ft, yFloor + 0.002, yFloor + height + ft, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, frameMat);
     addBoundsBox(parent, uStart, uEnd, yFloor + height, yFloor + height + ft, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, frameMat);
   } else {
-    addBoundsBox(parent, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, yFloor, yFloor + height + ft, uStart - ft, uStart, frameMat);
-    addBoundsBox(parent, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, yFloor, yFloor + height + ft, uEnd, uEnd + ft, frameMat);
+    addBoundsBox(parent, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, yFloor + 0.002, yFloor + height + ft, uStart - ft, uStart, frameMat);
+    addBoundsBox(parent, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, yFloor + 0.002, yFloor + height + ft, uEnd, uEnd + ft, frameMat);
     addBoundsBox(parent, fixedCoord - fd * 0.5, fixedCoord + fd * 0.5, yFloor + height, yFloor + height + ft, uStart, uEnd, frameMat);
   }
-
-  // Hoja pivotante en la bisagra
-  const pivot = new THREE.Group();
-  if (axis === 'x') {
-    pivot.position.set(hingeU, yFloor, fixedCoord);
-  } else {
-    pivot.position.set(fixedCoord, yFloor, hingeU);
-  }
-  pivot.rotation.y = openAngle;
-
-  const leafW = width - 0.01;
-  const leafT = 0.042;
-  const cx = axis === 'x' ? dirSign * (leafW * 0.5) : 0;
-  const cz = axis === 'z' ? dirSign * (leafW * 0.5) : 0;
-  const sx = axis === 'x' ? leafW : leafT;
-  const sz = axis === 'z' ? leafW : leafT;
-
-  addBox(pivot, sx, height - 0.01, sz, cx, (height - 0.01) * 0.5, cz, leafMat);
-
-  // Manilla minimalista a ambas caras
-  const hx = axis === 'x' ? dirSign * (leafW - 0.09) : 0;
-  const hz = axis === 'z' ? dirSign * (leafW - 0.09) : 0;
-  const hsx = axis === 'x' ? 0.12 : 0.09;
-  const hsz = axis === 'z' ? 0.12 : 0.09;
-  addBox(pivot, hsx, 0.022, hsz, hx, 1.02, hz, handleMat, { castShadow: false });
-
-  parent.add(pivot);
 }
 
 /**

@@ -252,22 +252,22 @@ function buildSotano(parent, m) {
     ],
   });
 
-  // Puertas cortafuegos EI-30 abiertas suavemente para recorrido fluido
+  // Marcos limpios de paso en Sótano (sin hojas para facilitar la orientación y recorrido)
   addInteriorDoor(g, {
     axis: 'z', hingeU: -0.62, width: 0.92, yFloor: y0, fixedCoord: 1.07,
-    openAngle: 1.35, dirSign: -1, frameMat: m.aluminumBlack, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: -1, frameMat: m.aluminumBlack,
   });
   addInteriorDoor(g, {
     axis: 'x', hingeU: 7.35, width: 0.88, yFloor: y0, fixedCoord: HOUSE.zSotanoMid,
-    openAngle: 1.3, dirSign: -1, frameMat: m.aluminumBlack, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: -1, frameMat: m.aluminumBlack,
   });
   addInteriorDoor(g, {
     axis: 'z', hingeU: -0.68, width: 0.84, yFloor: y0, fixedCoord: 6.22,
-    openAngle: -1.35, dirSign: -1, frameMat: m.aluminumBlack, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: -1, frameMat: m.aluminumBlack,
   });
   addInteriorDoor(g, {
     axis: 'z', hingeU: -0.60, width: 0.82, yFloor: y0, fixedCoord: 7.50,
-    openAngle: 1.35, dirSign: -1, frameMat: m.aluminumBlack, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: -1, frameMat: m.aluminumBlack,
   });
 
   // Pilares estructurales de hormigón según plano
@@ -346,10 +346,10 @@ function buildPlantaBaja(parent, m) {
   });
 
   // Carpinterías fachada principal P0
-  // Puerta de entrada PE-II blindada antracita abierta suavemente para entrar desde la terraza
+  // Paso principal PE-II despejado con marco antracita
   addInteriorDoor(g, {
     axis: 'x', hingeU: 1.975, width: 0.93, height: 2.14, yFloor: y0, fixedCoord: -0.12,
-    openAngle: -1.15, dirSign: -1, frameMat: m.aluminumBlack, leafMat: m.darkSlate, handleMat: m.chrome,
+    dirSign: -1, frameMat: m.aluminumBlack,
   });
   // Ventanal corredero V1-II (2.47 m) — hoja derecha recogida para paso limpio Salón <-> Terraza
   addWindowUnit(g, {
@@ -430,10 +430,10 @@ function buildPlantaBaja(parent, m) {
     axis: 'z', u0: HOUSE.zWingRearExt, u1: HOUSE.zCoreRearExt, y0, y1: yCeil,
     fixedCoord: 3.875, thick: 0.13, mat: m.facadeStone, uvScale: 0.45, openings: kitchenEastOpenings,
   });
-  // Puerta acristalada V5-II abierta suavemente hacia la cocina/porche
+  // Marco paso V5-II Cocina <-> Porche Cubierto (sin hoja para visibilidad limpia)
   addInteriorDoor(g, {
     axis: 'z', hingeU: -8.05, width: 0.85, height: 2.20, yFloor: y0, fixedCoord: 3.81,
-    openAngle: -1.1, dirSign: 1, frameMat: m.aluminumBlack, leafMat: m.glassClear, handleMat: m.matteBlackMetal,
+    dirSign: 1, frameMat: m.aluminumBlack,
   });
 
   // === 6. TABIQUERÍA INTERIOR PLANTA BAJA ===
@@ -454,13 +454,15 @@ function buildPlantaBaja(parent, m) {
       { start: -5.84, end: -5.04, yBottom: y0, yTop: y0 + 2.08 }, // Puerta corredera Baño 3
     ],
   });
-  // Puerta abatible Dormitorio 4
+  // Marcos de paso en roble natural (sin hojas de puerta para identificar cada estancia al instante)
   addInteriorDoor(g, {
     axis: 'z', hingeU: -4.78, width: 0.82, yFloor: y0, fixedCoord: 6.20,
-    openAngle: -1.25, dirSign: 1, frameMat: m.whiteLacquered, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: 1, frameMat: m.oakFurniture,
   });
-  // Puerta corredera Baño 3 (parcialmente abierta mostrando canto y tirador)
-  addBoundsBox(g, 6.18, 6.22, y0, y0 + 2.08, -5.84, -5.68, m.whiteLacquered);
+  addInteriorDoor(g, {
+    axis: 'z', hingeU: -5.84, width: 0.80, yFloor: y0, fixedCoord: 6.20,
+    dirSign: 1, frameMat: m.oakFurniture,
+  });
 
   // Tabique separador Dormitorio 4 <-> Baño 3 (z = -4.91)
   addBoundsBox(g, 6.275, xMax, y0, yCeil, -4.97, -4.85, m.plasterWall);
@@ -707,9 +709,14 @@ function buildPlantaPrimeraYCubierta(parent, m) {
       { start: -5.18, end: -4.22, yBottom: y0, yTop: y0 + 2.25 }, // Acceso Vestidor
     ],
   });
+  // Marcos de paso en roble claro en Planta Primera (sin hojas de puerta para ver claramente cada habitación)
   addInteriorDoor(g, {
     axis: 'z', hingeU: -3.48, width: 0.80, yFloor: y0, fixedCoord: 3.55,
-    openAngle: -1.3, dirSign: 1, frameMat: m.whiteLacquered, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: 1, frameMat: m.oakFurniture,
+  });
+  addInteriorDoor(g, {
+    axis: 'z', hingeU: -5.18, width: 0.96, height: 2.24, yFloor: y0, fixedCoord: 3.55,
+    dirSign: 1, frameMat: m.oakFurniture,
   });
 
   // Tabique norte del Vestidor + Entrada a Suite Principal (z = -5.80, x = 1.075..4.68)
@@ -722,7 +729,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
   });
   addInteriorDoor(g, {
     axis: 'x', hingeU: 4.54, width: 0.86, yFloor: y0, fixedCoord: -5.80,
-    openAngle: -1.35, dirSign: -1, frameMat: m.whiteLacquered, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: -1, frameMat: m.oakFurniture,
   });
 
   // Tabique separador Dormitorio 1 Principal <-> Dormitorio 3 Bebé (z = -5.26, x = 4.68..8.975)
@@ -745,11 +752,11 @@ function buildPlantaPrimeraYCubierta(parent, m) {
   });
   addInteriorDoor(g, {
     axis: 'x', hingeU: 2.62, width: 0.84, yFloor: y0, fixedCoord: -6.91,
-    openAngle: 1.32, dirSign: -1, frameMat: m.whiteLacquered, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: -1, frameMat: m.oakFurniture,
   });
   addInteriorDoor(g, {
     axis: 'x', hingeU: 3.05, width: 0.80, yFloor: y0, fixedCoord: -6.91,
-    openAngle: -1.32, dirSign: 1, frameMat: m.whiteLacquered, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: 1, frameMat: m.oakFurniture,
   });
 
   // Puerta de entrada a Dormitorio 3 (bebé 1 año) desde el extremo este del Pasillo (x = 4.70, z = -5.92..-6.91)
@@ -762,7 +769,7 @@ function buildPlantaPrimeraYCubierta(parent, m) {
   });
   addInteriorDoor(g, {
     axis: 'z', hingeU: -6.82, width: 0.84, yFloor: y0, fixedCoord: 4.72,
-    openAngle: -1.35, dirSign: 1, frameMat: m.whiteLacquered, leafMat: m.whiteLacquered, handleMat: m.matteBlackMetal,
+    dirSign: 1, frameMat: m.oakFurniture,
   });
 
   // Tabique divisorio Dormitorio 2 <-> Baño 2 (x = 2.76, z = -8.56..-6.91)
